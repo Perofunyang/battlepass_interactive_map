@@ -201,6 +201,15 @@ window.MAP_DATA_lighthouse = [
         "detailImg": "assets/previews/lighthouse/technical/2-0-1-2.webp"
     },
     {
+        "id": "technical-2-0-1-3",
+        "category": "technical",
+        "coords": [2460, 1446],
+        "previewImg": "assets/previews/lighthouse/technical/2-0-1-3.webp",
+        "detailTitle": "technical-2-0-1-3",
+        "detailDesc": "Rogue USEC workshop key 내부 작업대 사이",
+        "detailImg": "assets/previews/lighthouse/technical/2-0-1-3.webp"
+    },
+    {
         "id": "technical-3-1-1-1",
         "category": "technical",
         "coords": [1820, 815],

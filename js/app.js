@@ -6,7 +6,7 @@ const MAPS = {
     icebreaker: { name: "Icebreaker", imageUrl: "./assets/maps/icebreaker.webp", width: 7680, height: 4320, spawns: { test: 7, pmc: 7 } },
     lab: { name: "Lab", imageUrl: "./assets/maps/lab.webp", width: 3820, height: 2189, spawns: { user: 7, medical: 7 } },
     labyrinth: { name: "Labyrinth", imageUrl: "./assets/maps/labyrinth.webp", width: 4145, height: 3840, spawns: { blueprints: 7, medical: 7 } },
-    lighthouse: { name: "Lighthouse", imageUrl: "./assets/maps/lighthouse.png", width: 2242, height: 3892, spawns: { pmc: 7, technical: 7 } },
+    lighthouse: { name: "Lighthouse", imageUrl: "./assets/maps/lighthouse.webp", width: 2242, height: 3892, spawns: { pmc: 7, technical: 7 } },
     reserve: { name: "Reserve", imageUrl: "./assets/maps/reserve.webp", width: 4701, height: 2785, spawns: { pmc: 7, project: 7 } },
     shoreline: { name: "Shoreline", imageUrl: "./assets/maps/shoreline.webp", width: 6668, height: 4567, spawns: { test: 7, technical: 7 } },
     streets_of_tarkov: { name: "Streets of Tarkov", imageUrl: "./assets/maps/streets_of_tarkov.webp", width: 7620, height: 5877, spawns: { financial: 7, user: 7 } },

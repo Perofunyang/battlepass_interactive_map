@@ -14,27 +14,28 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="타르코프 배틀패스 인터랙티브 맵 | EFT Battle Pass Map">
     <meta property="og:description" content="타르코프 배틀패스 문서 인터랙티브 맵을 확인하세요. (8가지 문서 카테고리 지원)">
-    <meta property="og:image" content="./assets/category/blueprints.webp">
+    <meta property="og:image" content="./assets/category/s1/blueprints.webp">
 
-    <link rel="alternate" hreflang="ko" href="https://perofunyang.github.io/battlepass-map/" />
-    <link rel="alternate" hreflang="en" href="https://perofunyang.github.io/battlepass-map/en.html" />
-    <link rel="alternate" hreflang="x-default" href="https://perofunyang.github.io/battlepass-map/en.html" />
+    <!-- 표준 주소(Canonical) & 다국어(hreflang) 태그 -->
+    <link rel="canonical" href="https://perofunyang.github.io/battlepass_interactive_map/" />
+    <link rel="alternate" hreflang="ko" href="https://perofunyang.github.io/battlepass_interactive_map/" />
+    <link rel="alternate" hreflang="en" href="https://perofunyang.github.io/battlepass_interactive_map/en.html" />
+    <link rel="alternate" hreflang="x-default" href="https://perofunyang.github.io/battlepass_interactive_map/en.html" />
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/style.css?v=2.0" />
 
-    <!-- 🌟 [추가] 브라우저 탭 파비콘 (Favicon) 설정 -->
-    <link rel="icon" type="image/webp" href="./assets/icons/test.webp">
+    <link rel="icon" type="image/webp" href="./assets/icons/s1/test.webp">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DGBBM09F3J"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-DGBBM09F3J');
+    </script>
 </head>
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DGBBM09F3J"></script>
-<script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-DGBBM09F3J');
-</script>
 
 <body>
 
@@ -47,6 +48,9 @@
                 <span id="ui-subtitle" class="sub-title"></span>
                 <a href="#" id="lang-switch-btn" class="lang-btn"></a>
             </div>
+
+            <select id="season-select" class="season-select-box" onchange="switchSeason(this.value)"></select>
+            <div id="archive-banner" class="archive-banner" style="display: none;"></div>
 
             <select id="map-select" class="map-select-box" onchange="switchMap(this.value)"></select>
 
@@ -82,7 +86,9 @@
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>window.CURRENT_LANG = 'ko';</script>
-    <script src="./js/i18n.js"></script>
-    <script src="./js/app.js"></script>
+    <script src="./js/i18n.js?v=2.0"></script>
+    <script src="./js/maps.js?v=2.0"></script>
+    <script src="./js/seasons/registry.js?v=2.0"></script>
+    <script src="./js/app.js?v=2.0"></script>
 </body>
 </html>

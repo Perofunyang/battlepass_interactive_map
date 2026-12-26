@@ -1,47 +1,105 @@
-const MAPS = {
-    customs: { name: "Customs", imageUrl: "./assets/maps/customs.webp", width: 4097, height: 2142, spawns: { project: 7, financial: 7 } },
-    factory: { name: "Factory", imageUrl: "./assets/maps/factory.png", width: 850, height: 850, spawns: { project: 5, blueprints: 5 } },
-    ground_zero: { name: "Ground Zero", imageUrl: "./assets/maps/ground_zero.webp", width: 6920, height: 6920, spawns: { medical: 7, user: 7 } },
-    interchange: { name: "Interchange", imageUrl: "./assets/maps/interchange.webp", width: 9600, height: 5400, spawns: { blueprints: 7, financial: 7 } },
-    icebreaker: { name: "Icebreaker", imageUrl: "./assets/maps/icebreaker.webp", width: 7680, height: 4320, spawns: { test: 7, pmc: 7 } },
-    lab: { name: "Lab", imageUrl: "./assets/maps/lab.webp", width: 3820, height: 2189, spawns: { user: 7, medical: 7 } },
-    labyrinth: { name: "Labyrinth", imageUrl: "./assets/maps/labyrinth.webp", width: 4145, height: 3840, spawns: { blueprints: 7, medical: 7 } },
-    lighthouse: { name: "Lighthouse", imageUrl: "./assets/maps/lighthouse.webp", width: 2242, height: 3892, spawns: { pmc: 7, technical: 7 } },
-    reserve: { name: "Reserve", imageUrl: "./assets/maps/reserve.webp", width: 4701, height: 2785, spawns: { pmc: 7, project: 7 } },
-    shoreline: { name: "Shoreline", imageUrl: "./assets/maps/shoreline.webp", width: 6668, height: 4567, spawns: { test: 7, technical: 7 } },
-    streets_of_tarkov: { name: "Streets of Tarkov", imageUrl: "./assets/maps/streets_of_tarkov.webp", width: 7620, height: 5877, spawns: { financial: 7, user: 7 } },
-    woods: { name: "Woods", imageUrl: "./assets/maps/woods.webp", width: 6994, height: 6843, spawns: { test: 7, technical: 7 } }
-};
-
-// 현재 언어 데이터 참조
 const currentLang = window.CURRENT_LANG || 'ko';
 const langData = I18N[currentLang] || I18N.ko;
-const CATEGORIES = langData.categories;
+const registry = window.SEASON_REGISTRY;
+const ASSET_VERSION = registry?.assetVersion || '2.0';
+const ALWAYS_ACTIVE_KEYS = new Set(['transit', 'temporary']);
 
 let map = null;
+let currentSeasonId = registry.defaultSeason;
+let currentSeasonConfig = null;
 let currentMapId = 'factory';
 let currentImageOverlay = null;
-const layerGroups = {};
-const activeFilters = new Set(Object.keys(CATEGORIES));
+let CATEGORIES = {};
+let layerGroups = {};
+let activeFilters = new Set();
 let categoryCounts = {};
 
-function getMapFromUrl() {
-    const params = new URLSearchParams(window.location.search);
-    const mapParam = params.get('map');
-    if (mapParam && MAPS[mapParam]) {
-        return mapParam;
-    }
-    return 'factory';
+// 공통 카테고리 (전 시즌 자동 병합)
+function getCommonCategories() {
+    return {
+        transit: {
+            name: "Transit",
+            icon: "./assets/icons/common/transit.webp",
+            image: "./assets/category/common/transit.webp",
+            desc: langData.commonCategoryDesc?.transit || ""
+        },
+        temporary: {
+            name: "Temporary",
+            icon: "./assets/icons/common/temporary.png",
+            image: "",
+            desc: langData.commonCategoryDesc?.temporary || ""
+        }
+    };
 }
 
-function updateLangSwitchUrl() {
+function getSeasonLabel(seasonId) {
+    const labelObj = registry.labels?.[seasonId];
+    if (!labelObj) return seasonId.toUpperCase();
+    return labelObj[currentLang] || labelObj.en || labelObj.ko || seasonId.toUpperCase();
+}
+
+function getSeasonFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const seasonParam = params.get('season');
+    if (seasonParam && registry.order.includes(seasonParam)) {
+        return seasonParam;
+    }
+    return registry.defaultSeason;
+}
+
+function getRequestedMapFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('map');
+}
+
+// 기본 시즌/기본 맵일 때는 쿼리 파라미터를 생략해 깔끔한 URL 유지 (SEO 중복 방지)
+function buildQueryString(seasonId, mapId) {
+    const params = new URLSearchParams();
+    if (seasonId !== registry.defaultSeason) {
+        params.set('season', seasonId);
+    }
+    const seasonCfg = window.SEASON_CONFIGS?.[seasonId];
+    const seasonDefaultMap = seasonCfg?.defaultMap || 'factory';
+    if (mapId && mapId !== seasonDefaultMap) {
+        params.set('map', mapId);
+    }
+    const qs = params.toString();
+    return qs ? `?${qs}` : '';
+}
+
+function syncUrlAndLangButton() {
+    const qs = buildQueryString(currentSeasonId, currentMapId);
     const langBtn = document.getElementById('lang-switch-btn');
     if (langBtn) {
-        langBtn.href = `${langData.langBtnTarget}?map=${currentMapId}`;
+        langBtn.href = `${langData.langBtnTarget}${qs}`;
+    }
+    try {
+        window.history.replaceState(null, '', `${window.location.pathname}${qs}`);
+    } catch (_) {
+        // file:/// 환경 등 replaceState 미지원 시 무시
     }
 }
 
-function setupUI() {
+function getMapConfig(mapId) {
+    const base = window.BASE_MAPS?.[mapId];
+    const seasonMap = currentSeasonConfig?.maps?.[mapId];
+    if (!base || !seasonMap) return null;
+    return {
+        ...base,
+        ...(seasonMap.mapOverride || {}),
+        spawns: seasonMap.spawns || null
+    };
+}
+
+function isCategoryEnabledOnMap(catKey, mapConfig) {
+    if (ALWAYS_ACTIVE_KEYS.has(catKey)) return true;
+    const spawns = mapConfig?.spawns;
+    // spawns 규칙이 아예 없는 시즌/맵은 모든 시즌 카테고리 활성화
+    if (!spawns || Object.keys(spawns).length === 0) return true;
+    return Object.prototype.hasOwnProperty.call(spawns, catKey);
+}
+
+function setupStaticUI() {
     document.getElementById('ui-title').innerText = langData.title;
     document.getElementById('ui-subtitle').innerText = langData.subtitle;
     document.getElementById('ui-categories-header').innerText = langData.categoriesHeader;
@@ -50,27 +108,58 @@ function setupUI() {
     if (copyrightEl) copyrightEl.innerHTML = langData.copyright;
 
     const langBtn = document.getElementById('lang-switch-btn');
-    langBtn.innerText = langData.langBtnText;
+    if (langBtn) langBtn.innerText = langData.langBtnText;
 
+    const seasonSelect = document.getElementById('season-select');
+    if (seasonSelect) {
+        seasonSelect.innerHTML = '';
+        registry.order.forEach(sId => {
+            const option = document.createElement('option');
+            option.value = sId;
+            option.innerText = getSeasonLabel(sId);
+            seasonSelect.appendChild(option);
+        });
+    }
+}
+
+function renderMapSelectOptions() {
     const select = document.getElementById('map-select');
+    if (!select || !currentSeasonConfig?.maps) return;
+
     select.innerHTML = '';
-    Object.entries(langData.mapNames).forEach(([key, name]) => {
+    const seasonMaps = currentSeasonConfig.maps;
+    const orderedKeys = Object.keys(langData.mapNames).filter(k => seasonMaps[k]);
+    Object.keys(seasonMaps).forEach(k => {
+        if (!orderedKeys.includes(k)) orderedKeys.push(k);
+    });
+
+    orderedKeys.forEach(key => {
         const option = document.createElement('option');
         option.value = key;
-        option.innerText = name;
+        option.innerText = langData.mapNames[key] || window.BASE_MAPS?.[key]?.name || key;
         select.appendChild(option);
     });
 }
 
-function initMap() {
-    // 레이어 그룹 초기화
-    Object.keys(CATEGORIES).forEach(catKey => {
-        layerGroups[catKey] = L.layerGroup();
-    });
+function renderArchiveBanner() {
+    const banner = document.getElementById('archive-banner');
+    if (!banner) return;
 
-    setupUI();
-    currentMapId = getMapFromUrl();
-    document.getElementById('map-select').value = currentMapId;
+    if (currentSeasonConfig?.isArchive) {
+        const noticeText = langData.archiveNotice(getSeasonLabel(currentSeasonId));
+        banner.innerHTML = `
+            <span>${noticeText}</span>
+            <button type="button" onclick="switchSeason('${registry.defaultSeason}')">${langData.goLatestBtn}</button>
+        `;
+        banner.style.display = 'flex';
+    } else {
+        banner.style.display = 'none';
+        banner.innerHTML = '';
+    }
+}
+
+function initMap() {
+    setupStaticUI();
 
     map = L.map('map', {
         crs: L.CRS.Simple,
@@ -85,8 +174,129 @@ function initMap() {
 
     setupCoordinateTracker();
     setupModalEvents();
-    setupTemporaryMarkerEvents(); // 🌟 우클릭 임시 마커 이벤트 바인딩
-    loadMap(currentMapId);
+    setupTemporaryMarkerEvents();
+
+    const initialSeason = getSeasonFromUrl();
+    const initialMap = getRequestedMapFromUrl();
+    loadSeason(initialSeason, initialMap, false);
+}
+
+// 시즌 설정 파일(js/seasons/<seasonId>.js) 동적 로드
+function loadSeason(seasonId, preferredMapId = null, sendAnalytics = true) {
+    const prevSeasonId = currentSeasonId;
+    if (!registry.order.includes(seasonId)) {
+        seasonId = registry.defaultSeason;
+    }
+
+    const seasonSelect = document.getElementById('season-select');
+    if (seasonSelect) seasonSelect.value = seasonId;
+
+    const finalize = () => {
+        const cfg = window.SEASON_CONFIGS?.[seasonId];
+        if (!cfg) {
+            console.error(`[오류] 시즌 설정(${seasonId})을 찾을 수 없습니다.`);
+            return;
+        }
+        applySeason(cfg, preferredMapId);
+        if (sendAnalytics && typeof gtag === 'function') {
+            gtag('event', 'select_season', {
+                'season_id': seasonId,
+                'previous_season_id': prevSeasonId
+            });
+        }
+    };
+
+    if (window.SEASON_CONFIGS?.[seasonId]) {
+        finalize();
+        return;
+    }
+
+    currentSeasonId = seasonId;
+    const reqSeasonId = seasonId;
+    const script = document.createElement('script');
+    script.src = `./js/seasons/${seasonId}.js?v=${ASSET_VERSION}`;
+
+    script.onload = () => {
+        if (currentSeasonId !== reqSeasonId) return;
+        finalize();
+    };
+    script.onerror = () => {
+        console.error(`[오류] ./js/seasons/${seasonId}.js 로드 실패`);
+    };
+
+    document.body.appendChild(script);
+}
+
+function applySeason(seasonConfig, preferredMapId = null) {
+    // 1. 이전 시즌 레이어 완전 제거
+    destroyAllLayerGroups();
+
+    // 2. 새 시즌 상태 적용
+    currentSeasonId = seasonConfig.id;
+    currentSeasonConfig = seasonConfig;
+
+    // 3. 시즌 카테고리 + 공통 카테고리 병합
+    CATEGORIES = {};
+    Object.entries(seasonConfig.categories || {}).forEach(([key, cat]) => {
+        CATEGORIES[key] = {
+            name: cat.name,
+            icon: cat.icon,
+            image: cat.image || '',
+            desc: (cat.desc && typeof cat.desc === 'object')
+                ? (cat.desc[currentLang] || cat.desc.ko || cat.desc.en || '')
+                : (cat.desc || '')
+        };
+    });
+    const commonCats = getCommonCategories();
+    Object.keys(commonCats).forEach(key => {
+        CATEGORIES[key] = commonCats[key];
+    });
+
+    // 4. 새 시즌 기준으로 레이어 그룹과 필터 상태 초기화
+    layerGroups = {};
+    activeFilters = new Set(Object.keys(CATEGORIES));
+    categoryCounts = {};
+    Object.keys(CATEGORIES).forEach(catKey => {
+        layerGroups[catKey] = L.layerGroup();
+        categoryCounts[catKey] = 0;
+    });
+
+    // 5. 드롭다운 & 아카이브 배너 갱신
+    renderMapSelectOptions();
+    renderArchiveBanner();
+
+    // 6. 대상 맵 결정 (새 시즌에 없는 맵이면 기본 맵으로 폴백)
+    const availableMaps = Object.keys(seasonConfig.maps || {});
+    const targetMapId = (preferredMapId && seasonConfig.maps?.[preferredMapId])
+        ? preferredMapId
+        : (seasonConfig.defaultMap && seasonConfig.maps?.[seasonConfig.defaultMap]
+            ? seasonConfig.defaultMap
+            : availableMaps[0]);
+
+    const mapSelect = document.getElementById('map-select');
+    if (mapSelect && targetMapId) mapSelect.value = targetMapId;
+
+    if (targetMapId) {
+        loadMap(targetMapId);
+    }
+}
+
+function switchSeason(seasonId) {
+    if (seasonId === currentSeasonId) return;
+    loadSeason(seasonId, currentMapId, true);
+}
+
+function destroyAllLayerGroups() {
+    Object.keys(layerGroups).forEach(catKey => {
+        const lg = layerGroups[catKey];
+        if (lg) {
+            lg.clearLayers();
+            if (map && map.hasLayer(lg)) {
+                map.removeLayer(lg);
+            }
+        }
+    });
+    layerGroups = {};
 }
 
 function toggleSidebar() {
@@ -103,6 +313,7 @@ function toggleSidebar() {
 
 function setupCoordinateTracker() {
     const coordDiv = document.getElementById('coord-overlay');
+    coordDiv.innerText = langData.coordText(0, 0);
 
     map.on('mousemove', function (e) {
         const y = Math.round(e.latlng.lat);
@@ -124,20 +335,18 @@ function setupCoordinateTracker() {
     });
 }
 
-// 🌟 [추가] 지도 우클릭 시 임시 마커 생성 핸들러
 function setupTemporaryMarkerEvents() {
     map.on('contextmenu', function (e) {
         if (e.originalEvent) {
-            e.originalEvent.preventDefault(); // 브라우저 우클릭 기본 메뉴 방지
+            e.originalEvent.preventDefault();
         }
         addTemporaryMarker([e.latlng.lat, e.latlng.lng]);
     });
 }
 
-// 🌟 [추가] 임시 마커 생성 및 개별 삭제 함수
 function addTemporaryMarker(coords) {
     const catInfo = CATEGORIES['temporary'];
-    const iconSrc = catInfo ? catInfo.icon : './assets/icons/temporary.png';
+    const iconSrc = catInfo ? catInfo.icon : './assets/icons/common/temporary.png';
 
     const customIcon = L.divIcon({
         html: `<img src="${iconSrc}" class="map-marker-img" onError="this.onerror=null; this.src='https://via.placeholder.com/20?text=📍';" />`,
@@ -148,7 +357,6 @@ function addTemporaryMarker(coords) {
 
     const marker = L.marker(coords, { icon: customIcon });
 
-    // 삭제 가이드 툴팁 바인딩
     const tooltipText = langData.tempMarkerTooltip || 'Temporary Marker (Click to remove)';
     marker.bindTooltip(tooltipText, {
         className: 'transit-tooltip',
@@ -156,7 +364,6 @@ function addTemporaryMarker(coords) {
         offset: [0, -15]
     });
 
-    // 임시 마커 클릭 또는 우클릭 시 해당 마커 삭제
     const removeHandler = function (evt) {
         if (evt.originalEvent) {
             evt.originalEvent.stopPropagation();
@@ -177,13 +384,12 @@ function addTemporaryMarker(coords) {
 
     marker.on('click contextmenu', removeHandler);
 
-    // 레이어 그룹에 추가 및 수치 반영
     if (!layerGroups['temporary']) {
-        layerGroups['temporary'] = L.layerGroup().addTo(map);
+        layerGroups['temporary'] = L.layerGroup();
     }
     layerGroups['temporary'].addLayer(marker);
 
-    if (!map.hasLayer(layerGroups['temporary'])) {
+    if (activeFilters.has('temporary') && !map.hasLayer(layerGroups['temporary'])) {
         map.addLayer(layerGroups['temporary']);
     }
 
@@ -192,6 +398,7 @@ function addTemporaryMarker(coords) {
 
     if (typeof gtag === 'function') {
         gtag('event', 'add_temporary_marker', {
+            'season_id': currentSeasonId,
             'map_id': currentMapId
         });
     }
@@ -218,18 +425,22 @@ function openDetailModal(data) {
                     ${(langData.showDetailDesc && data.detailDesc) ? `<p>${data.detailDesc}</p>` : ''}
                 </div>
             ` : ''}
-            <div class="modal-images-section">
-                ${imgsHTML}
-            </div>
+            ${imgsHTML ? `
+                <div class="modal-images-section">
+                    ${imgsHTML}
+                </div>
+            ` : ''}
         </div>
     `;
     document.getElementById('detail-modal').style.display = 'flex';
 
+    // 기존 GA4 연속성 유지: marker_title 포맷 변경 금지, season_id만 추가
     if (typeof gtag === 'function') {
-        const mapName = MAPS[currentMapId]?.name || currentMapId;
+        const mapName = getMapConfig(currentMapId)?.name || currentMapId;
         const formattedTitle = `[${mapName}] ${data.detailTitle || data.id || 'unknown'}`;
 
         gtag('event', 'click_marker_detail', {
+            'season_id': currentSeasonId,
             'map_id': currentMapId,
             'category': data.category,
             'marker_id': data.id || 'unknown',
@@ -253,9 +464,11 @@ function setupModalEvents() {
 }
 
 function loadMap(mapId) {
+    const mapConfig = getMapConfig(mapId);
+    if (!mapConfig) return;
+
     currentMapId = mapId;
-    updateLangSwitchUrl();
-    const mapConfig = MAPS[mapId];
+    syncUrlAndLangButton();
 
     map.setMaxBounds(null);
     if (currentImageOverlay) map.removeLayer(currentImageOverlay);
@@ -276,19 +489,28 @@ function loadMap(mapId) {
 
     updateMapSpawnInfo();
 
-    if (window[`MAP_DATA_${mapId}`]) {
-        renderMarkers(window[`MAP_DATA_${mapId}`]);
+    const cached = window.MAP_DATA?.[currentSeasonId]?.[mapId];
+    if (cached) {
+        renderMarkers(cached);
         return;
     }
 
+    const reqSeasonId = currentSeasonId;
+    const reqMapId = mapId;
     const script = document.createElement('script');
-    script.src = `./data/${mapId}.js`;
+    script.src = `./data/${reqSeasonId}/${reqMapId}.js?v=${ASSET_VERSION}`;
 
     script.onload = () => {
-        renderMarkers(window[`MAP_DATA_${mapId}`] || []);
+        const loaded = window.MAP_DATA?.[reqSeasonId]?.[reqMapId] || [];
+        if (currentSeasonId !== reqSeasonId || currentMapId !== reqMapId) return;
+        renderMarkers(loaded);
     };
 
     script.onerror = () => {
+        window.MAP_DATA = window.MAP_DATA || {};
+        window.MAP_DATA[reqSeasonId] = window.MAP_DATA[reqSeasonId] || {};
+        window.MAP_DATA[reqSeasonId][reqMapId] = [];
+        if (currentSeasonId !== reqSeasonId || currentMapId !== reqMapId) return;
         renderMarkers([]);
     };
 
@@ -300,36 +522,45 @@ function switchMap(mapId) {
 
     if (typeof gtag === 'function') {
         gtag('event', 'select_map', {
+            'season_id': currentSeasonId,
             'map_id': mapId,
-            'map_name': MAPS[mapId] ? MAPS[mapId].name : mapId
+            'map_name': getMapConfig(mapId)?.name || mapId
         });
     }
 }
 
 function updateMapSpawnInfo() {
-    const mapConfig = MAPS[currentMapId];
-    const spawns = mapConfig ? mapConfig.spawns : {};
+    const mapConfig = getMapConfig(currentMapId);
+    const spawns = mapConfig?.spawns;
     const summaryBox = document.getElementById('map-spawn-summary');
 
-    if (summaryBox && mapConfig) {
-        let html = `<div class="summary-title"><span>${langData.raidSpawnsTitle}</span> <span style="font-size: 0.75rem; color: #888;"></span></div><ul>`;
-        Object.entries(spawns).forEach(([catKey, count]) => {
-            const catInfo = CATEGORIES[catKey];
-            if (catInfo) {
-                const spawnLabel = count > 1 ? 'Spawns' : 'Spawn';
-                html += `<li><img src="${catInfo.icon}" onError="this.style.display='none';" /> ${catInfo.name}: <strong style="color: #e5b35c; margin-left: 4px;">${count} ${spawnLabel}</strong></li>`;
-            }
-        });
-        html += `</ul>`;
-        summaryBox.innerHTML = html;
+    if (!summaryBox) return;
+
+    if (!spawns || Object.keys(spawns).length === 0) {
+        summaryBox.style.display = 'none';
+        summaryBox.innerHTML = '';
+        renderFilterUI();
+        return;
     }
+
+    let html = `<div class="summary-title"><span>${langData.raidSpawnsTitle}</span></div><ul>`;
+    Object.entries(spawns).forEach(([catKey, count]) => {
+        const catInfo = CATEGORIES[catKey];
+        if (catInfo) {
+            const spawnLabel = count > 1 ? 'Spawns' : 'Spawn';
+            html += `<li><img src="${catInfo.icon}" onError="this.style.display='none';" /> ${catInfo.name}: <strong style="color: #e5b35c; margin-left: 4px;">${count} ${spawnLabel}</strong></li>`;
+        }
+    });
+    html += `</ul>`;
+    summaryBox.innerHTML = html;
+    summaryBox.style.display = 'block';
 
     renderFilterUI();
 }
 
 function renderMarkers(markersData) {
-    const mapConfig = MAPS[currentMapId];
-    const spawns = mapConfig ? mapConfig.spawns : {};
+    const mapConfig = getMapConfig(currentMapId);
+    if (!mapConfig) return;
 
     clearAllMarkers();
 
@@ -408,11 +639,13 @@ function renderMarkers(markersData) {
                         if (shiftY !== 0) tooltipEl.style.marginTop = `${shiftY}px`;
                     }
 
+                    // 기존 GA4 연속성 유지: marker_title 포맷 변경 금지, season_id만 추가
                     if (typeof gtag === 'function') {
-                        const mapName = MAPS[currentMapId]?.name || currentMapId;
+                        const mapName = getMapConfig(currentMapId)?.name || currentMapId;
                         const formattedTitle = `[${mapName}] ${data.detailTitle || data.id || 'unknown'}`;
 
                         gtag('event', 'hover_marker_preview', {
+                            'season_id': currentSeasonId,
                             'map_id': currentMapId,
                             'category': data.category,
                             'marker_id': data.id || 'unknown',
@@ -439,11 +672,7 @@ function renderMarkers(markersData) {
     });
 
     Object.keys(CATEGORIES).forEach(catKey => {
-        const isAlwaysActiveCategory = (catKey === 'transit' || catKey === 'temporary');
-        const isSpawningInCurrentMap = spawns.hasOwnProperty(catKey);
-        const shouldBeEnabled = isAlwaysActiveCategory || isSpawningInCurrentMap;
-
-        if (shouldBeEnabled && activeFilters.has(catKey)) {
+        if (isCategoryEnabledOnMap(catKey, mapConfig) && activeFilters.has(catKey)) {
             layerGroups[catKey].addTo(map);
         }
     });
@@ -470,23 +699,23 @@ function renderFilterUI() {
     const previewImg = document.getElementById('global-preview-img');
     const previewDesc = document.getElementById('global-preview-desc');
 
-    const mapConfig = MAPS[currentMapId];
-    const spawns = mapConfig ? mapConfig.spawns : {};
+    const mapConfig = getMapConfig(currentMapId);
+    const spawns = mapConfig?.spawns;
+    const hasSpawnRules = spawns && Object.keys(spawns).length > 0;
 
     Object.entries(CATEGORIES).forEach(([key, cat]) => {
-        const isAlwaysActiveCategory = (key === 'transit' || key === 'temporary');
-        const isSpawningInCurrentMap = spawns.hasOwnProperty(key);
-        const shouldBeEnabled = isAlwaysActiveCategory || isSpawningInCurrentMap;
+        const isAlwaysActiveCategory = ALWAYS_ACTIVE_KEYS.has(key);
+        const shouldBeEnabled = isCategoryEnabledOnMap(key, mapConfig);
 
         let spawnBadge = "";
-        if (isAlwaysActiveCategory) {
-            spawnBadge = "";
-        } else if (isSpawningInCurrentMap) {
-            const count = spawns[key];
-            const spawnLabel = count > 1 ? 'Spawns' : 'Spawn';
-            spawnBadge = `<span class="category-spawn-badge" style="color: #e5b35c; font-size: 0.8rem; margin-left: auto; font-weight: bold;">[${count} ${spawnLabel}]</span>`;
-        } else {
-            spawnBadge = `<span class="category-spawn-badge" style="color: #666; font-size: 0.8rem; margin-left: auto;">[No Spawn]</span>`;
+        if (!isAlwaysActiveCategory && hasSpawnRules) {
+            if (Object.prototype.hasOwnProperty.call(spawns, key)) {
+                const count = spawns[key];
+                const spawnLabel = count > 1 ? 'Spawns' : 'Spawn';
+                spawnBadge = `<span class="category-spawn-badge" style="color: #e5b35c; font-size: 0.8rem; margin-left: auto; font-weight: bold;">[${count} ${spawnLabel}]</span>`;
+            } else {
+                spawnBadge = `<span class="category-spawn-badge" style="color: #666; font-size: 0.8rem; margin-left: auto;">[No Spawn]</span>`;
+            }
         }
 
         const isActive = activeFilters.has(key);
@@ -507,19 +736,27 @@ function renderFilterUI() {
 
         item.addEventListener('mouseenter', () => {
             const rect = item.getBoundingClientRect();
-            previewImg.src = cat.image;
-            previewImg.onerror = () => {
-                previewImg.src = `https://via.placeholder.com/220x140/222/e5b35c?text=${cat.name}`;
-            };
+            if (cat.image) {
+                previewImg.style.display = 'block';
+                previewImg.src = cat.image;
+                previewImg.onerror = () => {
+                    previewImg.style.display = 'none';
+                };
+            } else {
+                previewImg.style.display = 'none';
+                previewImg.removeAttribute('src');
+            }
 
             if (previewDesc) {
                 previewDesc.innerText = cat.desc || '';
                 previewDesc.style.display = cat.desc ? 'block' : 'none';
             }
 
-            previewBox.style.top = `${rect.top}px`;
-            previewBox.style.left = `${rect.right + 10}px`;
-            previewBox.style.display = 'block';
+            if (cat.image || cat.desc) {
+                previewBox.style.top = `${rect.top}px`;
+                previewBox.style.left = `${rect.right + 10}px`;
+                previewBox.style.display = 'block';
+            }
         });
 
         item.addEventListener('mouseleave', () => {
@@ -531,9 +768,12 @@ function renderFilterUI() {
 }
 
 function toggleCategory(categoryKey, isChecked, labelElement) {
+    const mapConfig = getMapConfig(currentMapId);
+    const shouldBeEnabled = isCategoryEnabledOnMap(categoryKey, mapConfig);
+
     if (isChecked) {
         activeFilters.add(categoryKey);
-        if (layerGroups[categoryKey]) map.addLayer(layerGroups[categoryKey]);
+        if (shouldBeEnabled && layerGroups[categoryKey]) map.addLayer(layerGroups[categoryKey]);
         if (labelElement) labelElement.classList.remove('inactive');
     } else {
         activeFilters.delete(categoryKey);
@@ -543,6 +783,7 @@ function toggleCategory(categoryKey, isChecked, labelElement) {
 
     if (typeof gtag === 'function') {
         gtag('event', 'filter_category', {
+            'season_id': currentSeasonId,
             'category': categoryKey,
             'state': isChecked ? 'on' : 'off'
         });

@@ -1,7 +1,7 @@
 window.SEASON_CONFIGS = window.SEASON_CONFIGS || {};
 window.SEASON_CONFIGS.s1 = {
     id: 's1',
-    isArchive: false,        // 시즌 2 오픈 후 true로 바꾸면 "이전 시즌" 안내 배너 자동 표시
+    isArchive: true,        // 시즌 2 오픈 후 true로 바꾸면 "이전 시즌" 안내 배너 자동 표시
     defaultMap: 'factory',
     // 맵별 스폰 규칙 (특정 시즌에 맵 이미지가 리워크되면 mapOverride 속성을 추가해 덮어쓰기 가능)
     maps: {

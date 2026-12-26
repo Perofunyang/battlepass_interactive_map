@@ -547,8 +547,12 @@ function updateMapSpawnInfo() {
     Object.entries(spawns).forEach(([catKey, count]) => {
         const catInfo = CATEGORIES[catKey];
         if (catInfo) {
-            const spawnLabel = count > 1 ? 'Spawns' : 'Spawn';
-            html += `<li><img src="${catInfo.icon}" onError="this.style.display='none';" /> ${catInfo.name}: <strong style="color: #e5b35c; margin-left: 4px;">${count} ${spawnLabel}</strong></li>`;
+            if (count > 0) {
+                const spawnLabel = count > 1 ? 'Spawns' : 'Spawn';
+                html += `<li><img src="${catInfo.icon}" onError="this.style.display='none';" /> ${catInfo.name}: <strong style="color: #e5b35c; margin-left: 4px;">${count} ${spawnLabel}</strong></li>`;
+            } else {
+                html += `<li><img src="${catInfo.icon}" onError="this.style.display='none';" /> ${catInfo.name}</li>`;
+            }
         }
     });
     html += `</ul>`;
@@ -711,8 +715,12 @@ function renderFilterUI() {
         if (!isAlwaysActiveCategory && hasSpawnRules) {
             if (Object.prototype.hasOwnProperty.call(spawns, key)) {
                 const count = spawns[key];
-                const spawnLabel = count > 1 ? 'Spawns' : 'Spawn';
-                spawnBadge = `<span class="category-spawn-badge" style="color: #e5b35c; font-size: 0.8rem; margin-left: auto; font-weight: bold;">[${count} ${spawnLabel}]</span>`;
+                if (count > 0) {
+                    const spawnLabel = count > 1 ? 'Spawns' : 'Spawn';
+                    spawnBadge = `<span class="category-spawn-badge" style="color: #e5b35c; font-size: 0.8rem; margin-left: auto; font-weight: bold;">[${count} ${spawnLabel}]</span>`;
+                } else {
+                    spawnBadge = `<span class="category-spawn-badge" style="color: #e5b35c; font-size: 0.8rem; margin-left: auto; font-weight: bold;">[Spawn]</span>`;
+                }
             } else {
                 spawnBadge = `<span class="category-spawn-badge" style="color: #666; font-size: 0.8rem; margin-left: auto;">[No Spawn]</span>`;
             }

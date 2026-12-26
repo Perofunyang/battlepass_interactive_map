@@ -14,6 +14,7 @@ const I18N = {
         showDetailDesc: true,
         mapNames: {
             customs: "Customs (세관)",
+            end_of_the_line: "End of the Line (엔드 오브 더 라인)",
             ground_zero: "Ground Zero (그라운드 제로)",
             factory: "Factory (공장)",
             icebreaker: "Icebreaker (쇄빙선)",
@@ -47,6 +48,7 @@ const I18N = {
         showDetailDesc: false,
         mapNames: {
             customs: "Customs",
+            end_of_the_line: "End of the Line",
             ground_zero: "Ground Zero",
             factory: "Factory",
             icebreaker: "Icebreaker",

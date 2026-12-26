@@ -3,7 +3,7 @@ import cv2
 from PIL import Image, ImageSequence
 
 # 설정값
-TARGET_DIR = "./assets/previews"  # 대상 폴더
+TARGET_DIR = "./assets/previews/s2"  # 대상 폴더
 MAX_WIDTH = 1000  # 최대 너비 (1000px)
 QUALITY = 80  # WebP 압축 품질 (80%)
 

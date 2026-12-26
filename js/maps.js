@@ -1,5 +1,6 @@
 window.BASE_MAPS = {
     customs: { name: "Customs", imageUrl: "./assets/maps/customs.webp", width: 4097, height: 2142 },
+    end_of_the_line: { name: "End of the Line", imageUrl: "./assets/maps/end_of_the_line.webp", width: 4000, height: 4000 }, // 추후 실제 파일/해상도로 수정
     factory: { name: "Factory", imageUrl: "./assets/maps/factory.png", width: 850, height: 850 },
     ground_zero: { name: "Ground Zero", imageUrl: "./assets/maps/ground_zero.webp", width: 6920, height: 6920 },
     interchange: { name: "Interchange", imageUrl: "./assets/maps/interchange.webp", width: 9600, height: 5400 },

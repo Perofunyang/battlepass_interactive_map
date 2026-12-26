@@ -1,7 +1,7 @@
 const currentLang = window.CURRENT_LANG || 'ko';
 const langData = I18N[currentLang] || I18N.ko;
 const registry = window.SEASON_REGISTRY;
-const ASSET_VERSION = registry?.assetVersion || '2.0';
+const ASSET_VERSION = registry?.assetVersion || '2.3';
 const ALWAYS_ACTIVE_KEYS = new Set(['transit', 'temporary']);
 
 let map = null;
@@ -13,6 +13,8 @@ let CATEGORIES = {};
 let layerGroups = {};
 let activeFilters = new Set();
 let categoryCounts = {};
+let renderedDocMarkers = []; // 겹침 마커 자동 정렬용 목록
+let baseFitZoom = 0; // 👈 추가: 맵 초기 전체 보기 줌 레벨 저장
 
 // 공통 카테고리 (전 시즌 자동 병합)
 function getCommonCategories() {
@@ -94,7 +96,6 @@ function getMapConfig(mapId) {
 function isCategoryEnabledOnMap(catKey, mapConfig) {
     if (ALWAYS_ACTIVE_KEYS.has(catKey)) return true;
     const spawns = mapConfig?.spawns;
-    // spawns 규칙이 아예 없는 시즌/맵은 모든 시즌 카테고리 활성화
     if (!spawns || Object.keys(spawns).length === 0) return true;
     return Object.prototype.hasOwnProperty.call(spawns, catKey);
 }
@@ -147,12 +148,18 @@ function renderArchiveBanner() {
 
     if (currentSeasonConfig?.isArchive) {
         const noticeText = langData.archiveNotice(getSeasonLabel(currentSeasonId));
+        banner.className = 'archive-banner';
         banner.innerHTML = `
             <span>${noticeText}</span>
             <button type="button" onclick="switchSeason('${registry.defaultSeason}')">${langData.goLatestBtn}</button>
         `;
         banner.style.display = 'flex';
+    } else if (currentSeasonConfig?.isWip) {
+        banner.className = 'archive-banner wip-banner';
+        banner.innerHTML = `<span>${langData.wipNotice || '🚧 WIP'}</span>`;
+        banner.style.display = 'flex';
     } else {
+        banner.className = 'archive-banner';
         banner.style.display = 'none';
         banner.innerHTML = '';
     }
@@ -175,13 +182,13 @@ function initMap() {
     setupCoordinateTracker();
     setupModalEvents();
     setupTemporaryMarkerEvents();
+    map.on('zoomend', updateOverlappingMarkerOffsets);
 
     const initialSeason = getSeasonFromUrl();
     const initialMap = getRequestedMapFromUrl();
     loadSeason(initialSeason, initialMap, false);
 }
 
-// 시즌 설정 파일(js/seasons/<seasonId>.js) 동적 로드
 function loadSeason(seasonId, preferredMapId = null, sendAnalytics = true) {
     const prevSeasonId = currentSeasonId;
     if (!registry.order.includes(seasonId)) {
@@ -228,14 +235,11 @@ function loadSeason(seasonId, preferredMapId = null, sendAnalytics = true) {
 }
 
 function applySeason(seasonConfig, preferredMapId = null) {
-    // 1. 이전 시즌 레이어 완전 제거
     destroyAllLayerGroups();
 
-    // 2. 새 시즌 상태 적용
     currentSeasonId = seasonConfig.id;
     currentSeasonConfig = seasonConfig;
 
-    // 3. 시즌 카테고리 + 공통 카테고리 병합
     CATEGORIES = {};
     Object.entries(seasonConfig.categories || {}).forEach(([key, cat]) => {
         CATEGORIES[key] = {
@@ -252,7 +256,6 @@ function applySeason(seasonConfig, preferredMapId = null) {
         CATEGORIES[key] = commonCats[key];
     });
 
-    // 4. 새 시즌 기준으로 레이어 그룹과 필터 상태 초기화
     layerGroups = {};
     activeFilters = new Set(Object.keys(CATEGORIES));
     categoryCounts = {};
@@ -261,11 +264,9 @@ function applySeason(seasonConfig, preferredMapId = null) {
         categoryCounts[catKey] = 0;
     });
 
-    // 5. 드롭다운 & 아카이브 배너 갱신
     renderMapSelectOptions();
     renderArchiveBanner();
 
-    // 6. 대상 맵 결정 (새 시즌에 없는 맵이면 기본 맵으로 폴백)
     const availableMaps = Object.keys(seasonConfig.maps || {});
     const targetMapId = (preferredMapId && seasonConfig.maps?.[preferredMapId])
         ? preferredMapId
@@ -297,6 +298,7 @@ function destroyAllLayerGroups() {
         }
     });
     layerGroups = {};
+    renderedDocMarkers = [];
 }
 
 function toggleSidebar() {
@@ -404,7 +406,7 @@ function addTemporaryMarker(coords) {
     }
 }
 
-function openDetailModal(data) {
+function openDetailModal(data, sharedCats = []) {
     const modalBody = document.getElementById('modal-body');
 
     let imgList = [];
@@ -414,14 +416,36 @@ function openDetailModal(data) {
         imgList = [data.detailImg];
     }
 
+    const catInfo = CATEGORIES[data.category];
+    const displayTitle = catInfo ? catInfo.name : (data.detailTitle || data.id || '');
+    const iconHTML = catInfo?.icon
+        ? `<img src="${catInfo.icon}" class="modal-title-icon" alt="" onError="this.style.display='none';" />`
+        : '';
+    const markerIdText = data.id || '';
+
+    const otherCatNames = sharedCats
+        .filter(catKey => catKey !== data.category && CATEGORIES[catKey])
+        .map(catKey => CATEGORIES[catKey].name);
+
+    const sharedNoticeHTML = otherCatNames.length > 0 && langData.sharedSpawnNotice
+        ? `<div class="shared-spawn-notice">${langData.sharedSpawnNotice(otherCatNames.join(', '))}</div>`
+        : '';
+
     const imgsHTML = imgList.map(src => `<img src="${src}" alt="detail screenshot" />`).join('');
-    const hasText = data.detailTitle || (langData.showDetailDesc && data.detailDesc);
+    const hasText = displayTitle || (langData.showDetailDesc && data.detailDesc) || sharedNoticeHTML;
 
     modalBody.innerHTML = `
         <div class="modal-detail">
             ${hasText ? `
                 <div class="modal-text-section">
-                    ${data.detailTitle ? `<h3>${data.detailTitle}</h3>` : ''}
+                    ${displayTitle ? `
+                        <div class="modal-title-row">
+                            ${iconHTML}
+                            <h3>${displayTitle}</h3>
+                            ${markerIdText ? `<span class="modal-marker-id" title="ID">${markerIdText}</span>` : ''}
+                        </div>
+                    ` : ''}
+                    ${sharedNoticeHTML}
                     ${(langData.showDetailDesc && data.detailDesc) ? `<p>${data.detailDesc}</p>` : ''}
                 </div>
             ` : ''}
@@ -434,10 +458,10 @@ function openDetailModal(data) {
     `;
     document.getElementById('detail-modal').style.display = 'flex';
 
-    // 기존 GA4 연속성 유지: marker_title 포맷 변경 금지, season_id만 추가
+    // GA4 연속성 유지: 화면 표시 제목과 무관하게 항상 id 기준으로 전송
     if (typeof gtag === 'function') {
         const mapName = getMapConfig(currentMapId)?.name || currentMapId;
-        const formattedTitle = `[${mapName}] ${data.detailTitle || data.id || 'unknown'}`;
+        const formattedTitle = `[${mapName}] ${data.id || data.detailTitle || 'unknown'}`;
 
         gtag('event', 'click_marker_detail', {
             'season_id': currentSeasonId,
@@ -479,6 +503,7 @@ function loadMap(mapId) {
     currentImageOverlay = L.imageOverlay(mapConfig.imageUrl, bounds).addTo(map);
 
     map.fitBounds(bounds, { animate: false });
+    baseFitZoom = map.getZoom();
 
     const padY = mapConfig.height * 0.6;
     const padX = mapConfig.width * 0.6;
@@ -562,6 +587,59 @@ function updateMapSpawnInfo() {
     renderFilterUI();
 }
 
+// 현재 화면에 표시 중인 문서 마커 중 동일 좌표([Y, X])를 가진 마커들을 픽셀 기준으로 나란히 정렬
+function updateOverlappingMarkerOffsets() {
+    const mapConfig = getMapConfig(currentMapId);
+    if (!mapConfig || !map) return;
+
+    // 줌에 따라 겹침 간격 자동 조절
+    // - 6: 축소(전체 보기) 시 간격 (완전히 겹치고 싶으면 0으로 변경)
+    // - 14: 확대 시 추가되는 폭 (6 + 14 = 20px, 아이콘 사이 빈틈 0px로 딱 붙음)
+    // - 2: 최대 간격까지 벌어지는 상대 줌 단계
+    const relZoom = map.getZoom() - baseFitZoom;
+    const t = Math.max(0, Math.min(1, relZoom / 2));
+    const SPACING = Math.round(6 + t * 14);
+
+    const visibleGroups = {};
+    renderedDocMarkers.forEach(entry => {
+        const catKey = entry.data.category;
+        const isVisible = isCategoryEnabledOnMap(catKey, mapConfig) && activeFilters.has(catKey);
+        if (!isVisible) return;
+
+        if (!visibleGroups[entry.coordsKey]) {
+            visibleGroups[entry.coordsKey] = [];
+        }
+        visibleGroups[entry.coordsKey].push(entry);
+    });
+
+    Object.values(visibleGroups).forEach(group => {
+        const count = group.length;
+        group.sort((a, b) => {
+            const catCmp = (a.data.category || '').localeCompare(b.data.category || '');
+            if (catCmp !== 0) return catCmp;
+            return (a.data.id || '').localeCompare(b.data.id || '');
+        });
+
+        group.forEach((entry, idx) => {
+            const dx = (idx - (count - 1) / 2) * SPACING;
+            const anchorX = Math.round(10 - dx); // 반픽셀 흐림 방지 정수 반올림
+            const isShared = count > 1;
+
+            if (entry.lastAnchorX === anchorX && entry.lastIsShared === isShared) return;
+            entry.lastAnchorX = anchorX;
+            entry.lastIsShared = isShared;
+
+            const newIcon = L.divIcon({
+                html: `<img src="${entry.iconSrc}" class="map-marker-img" onError="this.onerror=null; this.src='https://via.placeholder.com/20?text=📍';" />`,
+                className: isShared ? 'custom-map-icon shared-marker-icon' : 'custom-map-icon',
+                iconSize: [20, 20],
+                iconAnchor: [anchorX, 10]
+            });
+            entry.marker.setIcon(newIcon);
+        });
+    });
+}
+
 function renderMarkers(markersData) {
     const mapConfig = getMapConfig(currentMapId);
     if (!mapConfig) return;
@@ -572,9 +650,17 @@ function renderMarkers(markersData) {
     Object.keys(CATEGORIES).forEach(catKey => {
         categoryCounts[catKey] = 0;
     });
+
+    // 동일 좌표 공유 카테고리 집계 (필터 상태와 무관하게 전체 스폰 기준)
+    const sharedByCoords = {};
     markersData.forEach(data => {
         if (categoryCounts[data.category] !== undefined) {
             categoryCounts[data.category]++;
+        }
+        if (data.category !== 'transit') {
+            const key = `${data.coords[0]},${data.coords[1]}`;
+            if (!sharedByCoords[key]) sharedByCoords[key] = new Set();
+            sharedByCoords[key].add(data.category);
         }
     });
 
@@ -583,6 +669,8 @@ function renderMarkers(markersData) {
     markersData.forEach(data => {
         const catInfo = CATEGORIES[data.category];
         const iconSrc = catInfo ? catInfo.icon : '';
+        const coordsKey = `${data.coords[0]},${data.coords[1]}`;
+        const sharedCats = Array.from(sharedByCoords[coordsKey] || []);
 
         const customIcon = L.divIcon({
             html: `<img src="${iconSrc}" class="map-marker-img" onError="this.onerror=null; this.src='https://via.placeholder.com/20?text=📍';" />`,
@@ -602,6 +690,15 @@ function renderMarkers(markersData) {
                 opacity: 1
             });
         } else {
+            renderedDocMarkers.push({
+                marker,
+                data,
+                iconSrc,
+                coordsKey,
+                lastAnchorX: 10,
+                lastIsShared: false
+            });
+
             if (data.previewImg) {
                 const tooltipHTML = `<div class="hover-photo-frame"><img src="${data.previewImg}" alt="preview" /></div>`;
 
@@ -646,7 +743,7 @@ function renderMarkers(markersData) {
                     // 기존 GA4 연속성 유지: marker_title 포맷 변경 금지, season_id만 추가
                     if (typeof gtag === 'function') {
                         const mapName = getMapConfig(currentMapId)?.name || currentMapId;
-                        const formattedTitle = `[${mapName}] ${data.detailTitle || data.id || 'unknown'}`;
+                        const formattedTitle = `[${mapName}] ${data.id || data.detailTitle || 'unknown'}`;
 
                         gtag('event', 'hover_marker_preview', {
                             'season_id': currentSeasonId,
@@ -665,7 +762,7 @@ function renderMarkers(markersData) {
 
             if (hasClickDetail) {
                 marker.on('click', () => {
-                    openDetailModal(data);
+                    openDetailModal(data, sharedCats);
                 });
             }
         }
@@ -680,6 +777,9 @@ function renderMarkers(markersData) {
             layerGroups[catKey].addTo(map);
         }
     });
+
+    // 동일 좌표 마커 픽셀 기준 자동 나란히 배치
+    updateOverlappingMarkerOffsets();
 }
 
 function clearAllMarkers() {
@@ -693,6 +793,7 @@ function clearAllMarkers() {
             layerGroups[catKey] = L.layerGroup();
         }
     });
+    renderedDocMarkers = [];
 }
 
 function renderFilterUI() {
@@ -788,6 +889,9 @@ function toggleCategory(categoryKey, isChecked, labelElement) {
         if (layerGroups[categoryKey]) map.removeLayer(layerGroups[categoryKey]);
         if (labelElement) labelElement.classList.add('inactive');
     }
+
+    // 체크박스 변경 시 남은 마커 중앙 복귀 / 재분리
+    updateOverlappingMarkerOffsets();
 
     if (typeof gtag === 'function') {
         gtag('event', 'filter_category', {

@@ -1,5 +1,5 @@
 window.SEASON_REGISTRY = {
-    assetVersion: '2.1',     // CSS/JS/data 캐시 갱신용 버전
+    assetVersion: '2.4',     // CSS/JS/data 캐시 갱신용 버전
     defaultSeason: 's2',     // 기본으로 열리는 최신 시즌
     order: ['s2', 's1'],           // 드롭다운 노출 순서
     

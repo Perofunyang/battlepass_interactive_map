@@ -12,6 +12,8 @@ const I18N = {
         coordText: (y, x) => `Y: ${y}, X: ${x} (클릭시 복사)`,
         copiedText: (coord) => `복사됨! -> ${coord}`,
         showDetailDesc: true,
+        wipNotice: "🚧 시즌 데이터 업데이트 중입니다.<br>누락된 위치는 순차적으로 추가됩니다.",
+        sharedSpawnNotice: (names) => `※ 공유 스폰 위치 (함께 스폰: ${names})`,
         mapNames: {
             customs: "Customs (세관)",
             end_of_the_line: "End of the Line (엔드 오브 더 라인)",
@@ -46,6 +48,8 @@ const I18N = {
         coordText: (y, x) => `Y: ${y}, X: ${x} (Click to Copy)`,
         copiedText: (coord) => `Copied! -> ${coord}`,
         showDetailDesc: false,
+        wipNotice: "🚧 Season data is a work in progress (WIP).<br>More locations are being added.",
+        sharedSpawnNotice: (names) => `※ Shared spawn spot (Also spawns: ${names})`,
         mapNames: {
             customs: "Customs",
             end_of_the_line: "End of the Line",

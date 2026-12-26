@@ -2,21 +2,22 @@ window.SEASON_CONFIGS = window.SEASON_CONFIGS || {};
 window.SEASON_CONFIGS.s2 = {
     id: 's2',
     isArchive: false,
+    isWip: true,      // 완성 시 false로 변경
     defaultMap: 'factory',
     maps: {
-        customs: { spawns: { project: 7, financial: 7 } },
-        end_of_the_line: { spawns: { financial: null, user: null, technical: null } }, // 스폰 개수 확인 시 숫자로 변경
-        factory: { spawns: { project: 5, blueprints: 5 } },
-        ground_zero: { spawns: { medical: 7, user: 7 } },
-        interchange: { spawns: { blueprints: 7, financial: 7 } },
-        icebreaker: { spawns: { test: 7, pmc: 7 } },
-        lab: { spawns: { user: 7, medical: 7 } },
-        labyrinth: { spawns: { blueprints: 7, medical: 7 } },
-        lighthouse: { spawns: { pmc: 7, technical: 7 } },
-        reserve: { spawns: { pmc: 7, project: 7 } },
-        shoreline: { spawns: { test: 7, technical: 7 } },
-        streets_of_tarkov: { spawns: { financial: 7, user: 7 } },
-        woods: { spawns: { test: 7, technical: 7 } }
+        customs: { spawns: { project: 4, financial: 4 } },
+        end_of_the_line: { spawns: { financial: 4, user: 4, technical: 4 } },
+        factory: { spawns: { project: 4, blueprints: 4 } },
+        ground_zero: { spawns: { medical: 4, user: 4 } },
+        interchange: { spawns: { blueprints: 4, financial: 4 } },
+        icebreaker: { spawns: { test: 4, pmc: 4 } },
+        lab: { spawns: { user: 4, medical: 4 } },
+        labyrinth: { spawns: { blueprints: 4, medical: 4 } },
+        lighthouse: { spawns: { pmc: 4, technical: 4 } },
+        reserve: { spawns: { pmc: 4, project: 4 } },
+        shoreline: { spawns: { test: 4, technical: 4 } },
+        streets_of_tarkov: { spawns: { financial: 4, user: 4 } },
+        woods: { spawns: { test: 4, technical: 4 } }
     },
     categories: {
         technical: {

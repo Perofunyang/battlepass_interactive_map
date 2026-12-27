@@ -406,15 +406,30 @@ function addTemporaryMarker(coords) {
     }
 }
 
+function toImageArray(val) {
+    if (Array.isArray(val)) return val.filter(Boolean);
+    if (val) return [val];
+    return [];
+}
+
+// 상세 이미지 목록 반환 (기존 detailImg 우선 → 없으면 새 img 사용)
+function getDetailImages(data) {
+    const detailList = toImageArray(data.detailImg);
+    if (detailList.length > 0) return detailList;
+    return toImageArray(data.img);
+}
+
+// 프리뷰 이미지 반환 (기존 previewImg 우선 → 없으면 img/detailImg 첫 번째 사진)
+function getPreviewImage(data) {
+    if (data.previewImg) return data.previewImg;
+    const list = getDetailImages(data);
+    return list.length > 0 ? list[0] : '';
+}
+
 function openDetailModal(data, sharedCats = []) {
     const modalBody = document.getElementById('modal-body');
 
-    let imgList = [];
-    if (Array.isArray(data.detailImg)) {
-        imgList = data.detailImg;
-    } else if (data.detailImg) {
-        imgList = [data.detailImg];
-    }
+    const imgList = getDetailImages(data);
 
     const catInfo = CATEGORIES[data.category];
     const displayTitle = catInfo ? catInfo.name : (data.detailTitle || data.id || '');
@@ -699,8 +714,9 @@ function renderMarkers(markersData) {
                 lastIsShared: false
             });
 
-            if (data.previewImg) {
-                const tooltipHTML = `<div class="hover-photo-frame"><img src="${data.previewImg}" alt="preview" /></div>`;
+            const previewImgSrc = getPreviewImage(data);
+            if (previewImgSrc) {
+                const tooltipHTML = `<div class="hover-photo-frame"><img src="${previewImgSrc}" alt="preview" /></div>`;
 
                 marker.bindTooltip(tooltipHTML, {
                     className: 'custom-tooltip-photo',
@@ -756,9 +772,10 @@ function renderMarkers(markersData) {
                 });
             }
 
+            const hasDetailImg = getDetailImages(data).length > 0;
             const hasClickDetail = langData.showDetailDesc
-                ? (data.detailImg || data.detailTitle || data.detailDesc)
-                : (data.detailImg || data.detailTitle);
+                ? (hasDetailImg || data.detailTitle || data.detailDesc)
+                : (hasDetailImg || data.detailTitle);
 
             if (hasClickDetail) {
                 marker.on('click', () => {

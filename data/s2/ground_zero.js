@@ -2,6 +2,13 @@ window.MAP_DATA = window.MAP_DATA || {};
 window.MAP_DATA.s2 = window.MAP_DATA.s2 || {};
 window.MAP_DATA.s2.ground_zero = [
     {
+        "id": "medical-s2-2-1-1-1",
+        "category": "medical",
+        "coords": [4856, 1582],
+        "img": "assets/previews/s2/ground_zero/medical-s2-2-1-1-1.webp",
+        "detailDesc": "검은 의자 위"
+    },
+    {
         "id": "medical-s2-3-3-1-1",
         "category": "medical",
         "coords": [4369, 3343],
@@ -29,8 +36,57 @@ window.MAP_DATA.s2.ground_zero = [
         "img": "assets/previews/s2/ground_zero/medical-s2-4-0-1-1.webp",
         "detailDesc": "야외 책상 위"
     },
+    {
+        "id": "medical-s2-4-2-1-1",
+        "category": "medical",
+        "coords": [3610, 2399],
+        "img": "assets/previews/s2/ground_zero/medical-s2-4-2-1-1.webp",
+        "detailDesc": "카페 들어가서 오른쪽 의자"
+    },
+    {
+        "id": "medical-s2-4-3-1-1",
+        "category": "medical",
+        "coords": [3101, 2213],
+        "img": "assets/previews/s2/ground_zero/medical-s2-4-3-1-1.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "medical-s2-5-1-3-1",
+        "category": "medical",
+        "coords": [3070, 3648],
+        "img": "assets/previews/s2/ground_zero/medical-s2-5-1-3-1.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "medical-s2-5-1-3-2",
+        "category": "medical",
+        "coords": [3236, 3656],
+        "img": "assets/previews/s2/ground_zero/medical-s2-5-1-3-2.webp",
+        "detailDesc": "기관총 옆"
+    },
+    {
+        "id": "medical-s2-5-1-3-3",
+        "category": "medical",
+        "coords": [3169, 3636],
+        "img": "assets/previews/s2/ground_zero/medical-s2-5-1-3-3.webp",
+        "detailDesc": "박스 위(아직 사진 없음)"
+    },
     
 
+    {
+        "id": "user-s2-3-2-4-2",
+        "category": "user",
+        "coords": [4530, 4348],
+        "img": "assets/previews/s2/ground_zero/user-s2-3-2-4-2.webp",
+        "detailDesc": "테라그룹 과학자 키 먹고 오는 4번 방 문열자마자 왼쪽 컴퓨터 책상 위"
+    },
+    {
+        "id": "user-s2-3-2-5-1",
+        "category": "user",
+        "coords": [4375, 4649],
+        "img": "assets/previews/s2/ground_zero/user-s2-3-2-5-1.webp",
+        "detailDesc": "프린터 옆"
+    },
     {
         "id": "user-s2-4-2-1-1",
         "category": "user",
@@ -39,11 +95,18 @@ window.MAP_DATA.s2.ground_zero = [
         "detailDesc": "카페 들어가서 오른쪽 의자"
     },
     {
-        "id": "user-s2-3-2-4-2",
+        "id": "user-s2-4-2-1-2",
         "category": "user",
-        "coords": [4530, 4348],
-        "img": "assets/previews/s2/ground_zero/user-s2-3-2-4-2.webp",
-        "detailDesc": "테라그룹 과학자 키 먹고 오는 4번 방 문열자마자 왼쪽 컴퓨터 책상 위"
+        "coords": [3608, 2347],
+        "img": "assets/previews/s2/ground_zero/user-s2-4-2-1-2.webp",
+        "detailDesc": "카페 들어가서 오른쪽 소파"
+    },
+    {
+        "id": "user-s2-5-1-1-1",
+        "category": "user",
+        "coords": [3541, 3113],
+        "img": "assets/previews/s2/ground_zero/user-s2-5-1-1-1.webp",
+        "detailDesc": "",
     },
     {
         "id": "user-s2-5-1-3-1",
@@ -67,5 +130,26 @@ window.MAP_DATA.s2.ground_zero = [
                 "assets/previews/s2/ground_zero/user-s2-5-1-3-3-a.webp"
         ],
         "detailDesc": "기관총건물 최상층 내부 책상 아래",
+    },
+    {
+        "id": "user-s2-5-1-3-4",
+        "category": "user",
+        "coords": [3117, 3614],
+        "img": "assets/previews/s2/ground_zero/user-s2-5-1-3-4.webp",
+        "detailDesc": "기관총건물 최상층 창가 바닥",
+    },
+    {
+        "id": "user-s2-5-1-3-5",
+        "category": "user",
+        "coords": [3169, 3636],
+        "img": "assets/previews/s2/ground_zero/user-s2-5-1-3-5.webp",
+        "detailDesc": "박스 위",
+    },
+    {
+        "id": "user-s2-6-1-1-1",
+        "category": "user",
+        "coords": [1960, 2177],
+        "img": "assets/previews/s2/ground_zero/user-s2-6-1-1-1.webp",
+        "detailDesc": "박스 위",
     },
 ];

@@ -3,6 +3,67 @@ window.MAP_DATA.s2 = window.MAP_DATA.s2 || {};
 window.MAP_DATA.s2.customs = [
     
     {
+        "id": "financial-1-7-1-1",
+        "category": "financial",
+        "coords": [1781, 1439],
+        "img": "assets/previews/s2/customs/financial-s2-1-7-1-1.webp",
+        "detailDesc": "올가"
+    },
+    {
+        "id": "financial-2-2-2-1",
+        "category": "financial",
+        "coords": [1970, 2671],
+        "img": "assets/previews/s2/customs/financial-s2-2-2-2-1.webp",
+        "detailDesc": "인텔방 2번째 칸 오른쪽 구석 바닥"
+    },
+    {
+        "id": "financial-2-2-2-2",
+        "category": "financial",
+        "coords": [1947, 2670],
+        "img": "assets/previews/s2/customs/financial-s2-2-2-2-2.webp",
+        "detailDesc": "인텔방 가장 안쪽 책장"
+    },
+    {
+        "id": "financial-s2-2-2-2-3",
+        "category": "financial",
+        "coords": [1989, 2668],
+        "img": "assets/previews/s2/customs/financial-s2-2-2-2-3.webp",
+        "detailDesc": "인텔방 첫번째 책장"
+    },
+    {
+        "id": "financial-2-3-3-1",
+        "category": "financial",
+        "coords": [1329, 1680],
+        "img": ["assets/previews/s2/customs/financial-s2-2-3-3-1.webp",
+                "assets/previews/s1/customs/financial/2-3-3-1.webp"
+        ],
+        "detailDesc": "판다공장 최상층(레프 카메라 붙이고 킬퀘하는 곳) 안쪽 문 열고 들어가는 방"
+    },
+    {
+        "id": "financial-2-3-3-2",
+        "category": "financial",
+        "coords": [1366, 1670],
+        "img": "assets/previews/s2/customs/financial-s2-2-3-3-2.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "financial-2-3-3-3",
+        "category": "financial",
+        "coords": [1300, 1676],
+        "img": "assets/previews/s2/customs/financial-s2-2-3-3-3.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "financial-3-1-2-1",
+        "category": "financial",
+        "coords": [838, 3710],
+        "img": ["assets/previews/s2/customs/financial-s2-3-1-2-1.webp",
+                "assets/previews/s1/customs/financial/3-1-2-1.webp",
+                "assets/previews/s1/customs/financial/3-1-2-1-a.webp"
+        ],
+        "detailDesc": "빨창 컴터방"
+    },
+    {
         "id": "financial-s2-5-1-2-1",
         "category": "financial",
         "coords": [92, 3666],
@@ -18,7 +79,60 @@ window.MAP_DATA.s2.customs = [
         ],
         "detailDesc": "나동 가드 데스크"
     },
+    {
+        "id": "financial-5-2-2-1",
+        "category": "financial",
+        "coords": [108, 2640],
+        "img": ["assets/previews/s1/customs/financial/5-2-2-1.webp",
+                "assets/previews/s1/customs/financial/5-2-2-1-a.webp"
+        ],
+        "detailDesc": "나동 212호 침대 밑"
+    },
     
+
+
+    {
+        "id": "project-2-1-1-1",
+        "category": "project",
+        "coords": [1840, 2369],
+        "img": ["assets/previews/s2/customs/project-s2-2-1-1-1.webp",
+                "assets/previews/s1/customs/project/2-1-1-1-a.webp"
+        ],
+        "detailDesc": ""
+    },
+    {
+        "id": "project-2-2-2-1",
+        "category": "project",
+        "coords": [2001, 2671],
+        "img": ["assets/previews/s2/customs/project-s2-2-2-2-1.webp",
+                "assets/previews/s1/customs/project/2-2-2-1-a.webp"
+        ],
+        "detailDesc": "인텔방 들어가자마자",
+        
+    },
+    {
+        "id": "project-2-2-2-2",
+        "category": "project",
+        "coords": [1963, 2663],
+        "img": "assets/previews/s2/customs/project-s2-2-2-2-2.webp",
+        "detailDesc": "인텔방 2층 2번째 책장 위"
+    },
+    {
+        "id": "project-2-5-1-1",
+        "category": "project",
+        "coords": [1391, 2262],
+        "img": "assets/previews/s1/customs/project/2-5-1-1.webp",
+        "detailDesc": "보일러 빌딩 옆 정비소"
+    },
+    {
+        "id": "project-2-5-2-1",
+        "category": "project",
+        "coords": [1307, 2318],
+        "img": ["assets/previews/s2/customs/project-s2-2-5-2-1.webp",
+                "assets/previews/s1/customs/project/2-5-2-1.webp"
+        ],
+        "detailDesc": "보일러 빌딩 위층 컴패니룸키 사용처 안에 책장"
+    },
     {
         "id": "project-s2-5-1-2-1",
         "category": "project",

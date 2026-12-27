@@ -9,4 +9,50 @@ window.MAP_DATA.s2.streets_of_tarkov = [
         "img": "assets/previews/s2/streets_of_tarkov/financial-s2-7-6-1-1.webp",
         "detailDesc": "콩코르디아 미용실"
     },
+    {
+        "id": "financial-s2-8-1-1-1",
+        "category": "financial",
+        "coords": [1982, 5495],
+        "img": "assets/previews/s2/streets_of_tarkov/financial-s2-8-1-1-1.webp",
+        "detailDesc": "릴렉스"
+    },
+    {
+        "id": "financial-s2-8-1-1-2",
+        "category": "financial",
+        "coords": [1938, 5479],
+        "img": "assets/previews/s2/streets_of_tarkov/financial-s2-8-1-1-2.webp",
+        "detailDesc": "릴렉스"
+    },
+    {
+        "id": "financial-s2-9-2-1-1",
+        "category": "financial",
+        "coords": [982, 4573],
+        "img": "assets/previews/s2/streets_of_tarkov/financial-s2-9-2-1-1.webp",
+        "detailDesc": "부동산 1층 사무실"
+    },
+
+
+
+
+    {
+        "id": "user-s2-7-9-2-1",
+        "category": "user",
+        "coords": [1004, 3311],
+        "img": "assets/previews/s2/streets_of_tarkov/user-s2-7-9-2-1.webp",
+        "detailDesc": "2층"
+    },
+    {
+        "id": "user-s2-9-2-2-1",
+        "category": "user",
+        "coords": [753, 4603],
+        "img": "assets/previews/s2/streets_of_tarkov/user-s2-9-2-2-1.webp",
+        "detailDesc": "부동산 2층 사무실"
+    },
+    {
+        "id": "user-s2-9-2-2-2",
+        "category": "user",
+        "coords": [749, 4659],
+        "img": "assets/previews/s2/streets_of_tarkov/user-s2-9-2-2-2.webp",
+        "detailDesc": "부동산 2층 복도"
+    },
 ];

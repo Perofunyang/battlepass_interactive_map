@@ -30,6 +30,13 @@ window.MAP_DATA.s2.interchange = [
         "img": "assets/previews/s2/interchange/financial-s2-4-1-3.webp",
         "detailDesc": ""
     },
+    {
+        "id": "financial-s2-4-1-4",
+        "category": "financial",
+        "coords": [4182, 4026],
+        "img": "assets/previews/s2/interchange/financial-s2-4-1-4.webp",
+        "detailDesc": ""
+    },
 
 
     
@@ -62,5 +69,12 @@ window.MAP_DATA.s2.interchange = [
         "coords": [1207, 4448],
         "img": "assets/previews/s2/interchange/blueprints-s2-4-1-3.webp",
         "detailDesc": "아직 사진 없음"
+    },
+    {
+        "id": "blueprints-s2-4-1-4",
+        "category": "blueprints",
+        "coords": [4624, 1632],
+        "img": "assets/previews/s2/interchange/blueprints-s2-4-1-4.webp",
+        "detailDesc": "위치 약간 차이 있음"
     },
 ];

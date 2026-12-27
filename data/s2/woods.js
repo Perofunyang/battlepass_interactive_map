@@ -3,6 +3,13 @@ window.MAP_DATA.s2 = window.MAP_DATA.s2 || {};
 window.MAP_DATA.s2.woods = [
     
     {
+        "id": "technical-s2-1-1",
+        "category": "technical",
+        "coords": [5792, 2596],
+        "img": "assets/previews/s2/woods/technical-s2-1-1.webp",
+        "detailDesc": "2층 철계 올라와서 침대 위"
+    },
+    {
         "id": "technical-s2-2-1",
         "category": "technical",
         "coords": [3166, 5534],

@@ -51,6 +51,13 @@ window.MAP_DATA.s2.factory = [
         "detailDesc": ""
     },
     {
+        "id": "blueprints-s2-3-2",
+        "category": "blueprints",
+        "coords": [518, 83],
+        "img": "assets/previews/s2/factory/blueprints-s2-3-2.webp",
+        "detailDesc": ""
+    },
+    {
         "id": "blueprints-3-1",
         "category": "blueprints",
         "coords": [580, 64],
@@ -108,6 +115,13 @@ window.MAP_DATA.s2.factory = [
         "category": "project",
         "coords": [484, 77],
         "img": "assets/previews/s2/factory/project-s2-3-1.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "project-s2-3-2",
+        "category": "project",
+        "coords": [518, 83],
+        "img": "assets/previews/s2/factory/project-s2-3-2.webp",
         "detailDesc": ""
     },
     {

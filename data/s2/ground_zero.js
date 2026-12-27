@@ -13,7 +13,14 @@ window.MAP_DATA.s2.ground_zero = [
         "category": "medical",
         "coords": [4431, 3318],
         "img": "assets/previews/s2/ground_zero/medical-s2-3-3-1-2.webp",
-        "detailDesc": "카페 카운터 안쪽"
+        "detailDesc": "카페 의자 위"
+    },
+    {
+        "id": "medical-s2-3-2-4-1",
+        "category": "medical",
+        "coords": [4687, 4423],
+        "img": "assets/previews/s2/ground_zero/medical-s2-3-2-4-1.webp",
+        "detailDesc": "4번 방 안쪽 책상 위"
     },
     {
         "id": "medical-s2-4-0-1-1",

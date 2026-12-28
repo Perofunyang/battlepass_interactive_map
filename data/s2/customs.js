@@ -31,6 +31,13 @@ window.MAP_DATA.s2.customs = [
         "detailDesc": "인텔방 첫번째 책장"
     },
     {
+        "id": "financial-s2-2-2-2-4",
+        "category": "financial",
+        "coords": [1968, 2665],
+        "img": "assets/previews/s2/customs/financial-s2-2-2-2-4.webp",
+        "detailDesc": "인텔방 두번째 책장"
+    },
+    {
         "id": "financial-2-3-3-1",
         "category": "financial",
         "coords": [1329, 1680],
@@ -52,6 +59,13 @@ window.MAP_DATA.s2.customs = [
         "coords": [1300, 1676],
         "img": "assets/previews/s2/customs/financial-s2-2-3-3-3.webp",
         "detailDesc": ""
+    },
+    {
+        "id": "financial-s2-2-5-2-1",
+        "category": "financial",
+        "coords": [1296, 2320],
+        "img": "assets/previews/s2/customs/financial-s2-2-5-2-1.webp",
+        "detailDesc": "보일러 빌딩 위 층, 컴패니 룸 키 사용처 안"
     },
     {
         "id": "financial-3-1-2-1",
@@ -91,6 +105,13 @@ window.MAP_DATA.s2.customs = [
     
 
 
+    {
+        "id": "project-s2-1-7-1-1",
+        "category": "project",
+        "coords": [1756, 1442],
+        "img": "assets/previews/s2/customs/project-s2-1-7-1-1.webp",
+        "detailDesc": "올드가스 안에 책장 옆 구석탱이"
+    },
     {
         "id": "project-2-1-1-1",
         "category": "project",
@@ -132,6 +153,27 @@ window.MAP_DATA.s2.customs = [
                 "assets/previews/s1/customs/project/2-5-2-1.webp"
         ],
         "detailDesc": "보일러 빌딩 위층 컴패니룸키 사용처 안에 책장"
+    },
+    {
+        "id": "project-s2-2-6-2-1",
+        "category": "project",
+        "coords": [1287, 2564],
+        "img": "assets/previews/s2/customs/project-s2-2-6-2-1.webp",
+        "detailDesc": "2층 동쪽 구석 방안"
+    },
+    {
+        "id": "project-s2-2-6-3-1",
+        "category": "project",
+        "coords": [1322, 2418],
+        "img": "assets/previews/s1/customs/project/2-6-3-1.webp",
+        "detailDesc": "3층(임시로 시즌 1 사진)"
+    },
+    {
+        "id": "project-s2-3-1-2-1",
+        "category": "project",
+        "coords": [772, 3676],
+        "img": "assets/previews/s1/customs/project/3-1-2-1.webp",
+        "detailDesc": "빨창 컴터방"
     },
     {
         "id": "project-s2-5-1-2-1",

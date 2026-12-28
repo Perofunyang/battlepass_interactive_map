@@ -9,6 +9,13 @@ window.MAP_DATA.s2.ground_zero = [
         "detailDesc": "검은 의자 위"
     },
     {
+        "id": "medical-s2-2-1-1-2",
+        "category": "medical",
+        "coords": [5124, 1647],
+        "img": "assets/previews/s2/ground_zero/medical-s2-2-1-1-2.webp",
+        "detailDesc": "Skyside 로비 안내 데스크"
+    },
+    {
         "id": "medical-s2-3-3-1-1",
         "category": "medical",
         "coords": [4369, 3343],
@@ -71,6 +78,13 @@ window.MAP_DATA.s2.ground_zero = [
         "img": "assets/previews/s2/ground_zero/medical-s2-5-1-3-3.webp",
         "detailDesc": "박스 위(아직 사진 없음)"
     },
+    {
+        "id": "medical-s2-5-1-3-4",
+        "category": "medical",
+        "coords": [3078, 3858],
+        "img": "assets/previews/s2/ground_zero/medical-s2-5-1-3-4.webp",
+        "detailDesc": "첫 번째 검은 의자"
+    },
     
 
     {
@@ -118,7 +132,7 @@ window.MAP_DATA.s2.ground_zero = [
     {
         "id": "user-s2-5-1-3-2",
         "category": "user",
-        "coords": [3078, 3798],
+        "coords": [3107, 3797],
         "img": "assets/previews/s2/ground_zero/user-s2-5-1-3-2.webp",
         "detailDesc": "기관총건물 최상층 나오자마자 정면 의자",
     },

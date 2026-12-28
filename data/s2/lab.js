@@ -3,6 +3,20 @@ window.MAP_DATA.s2 = window.MAP_DATA.s2 || {};
 window.MAP_DATA.s2.lab = [
     
     {
+        "id": "user-s2-1-1",
+        "category": "user",
+        "coords": [282, 1133],
+        "img": "assets/previews/s2/lab/user-s2-1-1.webp",
+        "detailDesc": "좀비방 레버 당기고 들어가서 오른쪽방",
+    },
+    {
+        "id": "user-s2-2-1",
+        "category": "user",
+        "coords": [1268, 2655],
+        "img": "assets/previews/s2/lab/user-s2-2-1.webp",
+        "detailDesc": "2층에 엘베 여는곳 화장실 맞은편",
+    },
+    {
         "id": "user-s2-2-11",
         "category": "user",
         "coords": [1959, 2933],

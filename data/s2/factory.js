@@ -17,6 +17,27 @@ window.MAP_DATA.s2.factory = [
         "detailDesc": "지하 시체"
     },
     {
+        "id": "blueprints-s2-0-3",
+        "category": "blueprints",
+        "coords": [291, 113],
+        "img": "assets/previews/s2/factory/blueprints-s2-0-3.webp",
+        "detailDesc": "드라그넷 안"
+    },
+    {
+        "id": "blueprints-s2-0-4",
+        "category": "blueprints",
+        "coords": [290, 174],
+        "img": "assets/previews/s2/factory/blueprints-s2-0-4.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "blueprints-s2-0-5",
+        "category": "blueprints",
+        "coords": [506, 495],
+        "img": "assets/previews/s2/factory/blueprints-s2-0-5.webp",
+        "detailDesc": "지하 기둥 옆 상자 위"
+    },
+    {
         "id": "blueprints-s2-1-1",
         "category": "blueprints",
         "coords": [570, 154],
@@ -93,6 +114,55 @@ window.MAP_DATA.s2.factory = [
         "detailDesc": ""
     },
     {
+        "id": "blueprints-s2-1-11",
+        "category": "blueprints",
+        "coords": [643, 271],
+        "img": "assets/previews/s2/factory/blueprints-s2-1-11.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "blueprints-s2-1-12",
+        "category": "blueprints",
+        "coords": [275, 49],
+        "img": "assets/previews/s2/factory/blueprints-s2-1-12.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "blueprints-s2-1-13",
+        "category": "blueprints",
+        "coords": [732, 271],
+        "img": "assets/previews/s2/factory/blueprints-s2-1-13.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "blueprints-s2-1-14",
+        "category": "blueprints",
+        "coords": [419, 614],
+        "img": "assets/previews/s2/factory/blueprints-s2-1-14.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "blueprints-s2-1-15",
+        "category": "blueprints",
+        "coords": [814, 508],
+        "img": "assets/previews/s2/factory/blueprints-s2-1-15.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "blueprints-s2-1-16",
+        "category": "blueprints",
+        "coords": [844, 612],
+        "img": "assets/previews/s2/factory/blueprints-s2-1-16.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "blueprints-s2-2-4",
+        "category": "blueprints",
+        "coords": [520, 128],
+        "img": "assets/previews/s2/factory/blueprints-s2-2-4.webp",
+        "detailDesc": "2층 탈의실 안쪽, 시체 옆 벤치 위"
+    },
+    {
         "id": "blueprints-s2-3-1",
         "category": "blueprints",
         "coords": [485, 66],
@@ -164,6 +234,13 @@ window.MAP_DATA.s2.factory = [
         "detailDesc": "0-1"
     },
     {
+        "id": "project-s2-0-2",
+        "category": "project",
+        "coords": [431, 518],
+        "img": "assets/previews/s2/factory/project-s2-0-2.webp",
+        "detailDesc": "지하 기둥 뒤 박스 사이"
+    },
+    {
         "id": "project-s2-1-1",
         "category": "project",
         "coords": [493, 171],
@@ -206,6 +283,27 @@ window.MAP_DATA.s2.factory = [
         "detailDesc": ""
     },
     {
+        "id": "project-s2-1-7",
+        "category": "project",
+        "coords": [675, 221],
+        "img": "assets/previews/s2/factory/project-s2-1-7.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "project-s2-1-8",
+        "category": "project",
+        "coords": [691, 665],
+        "img": "assets/previews/s2/factory/project-s2-1-8.webp",
+        "detailDesc": "2번 게이트 안"
+    },
+    {
+        "id": "project-s2-1-9",
+        "category": "project",
+        "coords": [569, 599],
+        "img": "assets/previews/s2/factory/project-s2-1-9.webp",
+        "detailDesc": ""
+    },
+    {
         "id": "project-s2-2-1",
         "category": "project",
         "coords": [574, 771],
@@ -217,6 +315,13 @@ window.MAP_DATA.s2.factory = [
         "category": "project",
         "coords": [566, 681],
         "img": "assets/previews/s2/factory/project-s2-2-2.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "project-s2-2-3",
+        "category": "project",
+        "coords": [285, 222],
+        "img": "assets/previews/s2/factory/project-s2-2-3.webp",
         "detailDesc": ""
     },
     {

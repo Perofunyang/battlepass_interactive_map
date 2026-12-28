@@ -31,6 +31,41 @@ window.MAP_DATA.s2.shoreline = [
         "detailDesc": ""
     },
     {
+        "id": "technical-s2-2-0-5",
+        "category": "technical",
+        "coords": [2557, 2840],
+        "img": "assets/previews/s2/shoreline/technical-s2-2-0-5.webp",
+        "detailDesc": "박스 위 (좌표 부정확)"
+    },
+    {
+        "id": "technical-s2-2-0-6",
+        "category": "technical",
+        "coords": [2601, 2863],
+        "img": "assets/previews/s2/shoreline/technical-s2-2-0-6.webp",
+        "detailDesc": "(좌표 부정확)"
+    },
+    {
+        "id": "technical-s2-2-0-7",
+        "category": "technical",
+        "coords": [3069, 2293],
+        "img": "assets/previews/s2/shoreline/technical-s2-2-0-7.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "technical-s2-2-0-8",
+        "category": "technical",
+        "coords": [2117, 2180],
+        "img": "assets/previews/s2/shoreline/technical-s2-2-0-8.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "technical-s2-2-3-2-1",
+        "category": "technical",
+        "coords": [4260, 3629],
+        "img": "assets/previews/s2/shoreline/technical-s2-2-3-2-1.webp",
+        "detailDesc": ""
+    },
+    {
         "id": "technical-s2-5-0-1",
         "category": "technical",
         "coords": [1076, 897],
@@ -43,6 +78,20 @@ window.MAP_DATA.s2.shoreline = [
         "coords": [1403, 2554],
         "img": "assets/previews/s2/shoreline/technical-s2-7-0-1.webp",
         "detailDesc": "벤치 위"
+    },
+    {
+        "id": "technical-s2-7-0-2",
+        "category": "technical",
+        "coords": [1614, 2456],
+        "img": "assets/previews/s2/shoreline/technical-s2-7-0-2.webp",
+        "detailDesc": " "
+    },
+    {
+        "id": "technical-s2-7-0-3",
+        "category": "technical",
+        "coords": [1503, 2652],
+        "img": "assets/previews/s2/shoreline/technical-s2-7-0-3.webp",
+        "detailDesc": "아직 사진 없음"
     },
     {
         "id": "technical-s2-8-0-1",
@@ -58,6 +107,20 @@ window.MAP_DATA.s2.shoreline = [
         "img": "assets/previews/s2/shoreline/technical-s2-8-0-2.webp",
         "detailDesc": ""
     },
+    {
+        "id": "technical-s2-8-0-3",
+        "category": "technical",
+        "coords": [1230, 3522],
+        "img": "assets/previews/s2/shoreline/technical-s2-8-0-2.webp",
+        "detailDesc": "아직 사진 없음"
+    },
+    {
+        "id": "technical-s2-8-1-1-1",
+        "category": "technical",
+        "coords": [1277, 3554],
+        "img": "assets/previews/s2/shoreline/technical-s2-8-0-2.webp",
+        "detailDesc": "아직 사진 없음"
+    },
 
 
 
@@ -69,6 +132,50 @@ window.MAP_DATA.s2.shoreline = [
         "detailDesc": ""
     },
     {
+        "id": "test-s2-2-0-2",
+        "category": "test",
+        "coords": [2601, 2863],
+        "img": ["assets/previews/s2/shoreline/test-s2-2-0-2.webp",
+                "assets/previews/s2/shoreline/test-s2-2-0-2-a.webp"
+        ],
+        "detailDesc": ""
+    },
+    {
+        "id": "test-s2-2-0-3",
+        "category": "test",
+        "coords": [2588, 2795],
+        "img": "assets/previews/s2/shoreline/test-s2-2-0-3.webp",
+        "detailDesc": "좌표 부정확"
+    },
+    {
+        "id": "test-s2-2-0-4",
+        "category": "test",
+        "coords": [2578, 2886],
+        "img": "assets/previews/s2/shoreline/test-s2-2-0-4.webp",
+        "detailDesc": "좌표 부정확"
+    },
+    {
+        "id": "test-s2-2-0-5",
+        "category": "test",
+        "coords": [3015, 2337],
+        "img": "assets/previews/s2/shoreline/test-s2-2-0-5.webp",
+        "detailDesc": "T-90과 벙커 사이 상자 위"
+    },
+    {
+        "id": "test-s2-2-3-2-1",
+        "category": "test",
+        "coords": [4191, 3954],
+        "img": "assets/previews/s2/shoreline/test-s2-2-3-2-1.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "test-s2-2-3-2-2",
+        "category": "test",
+        "coords": [4157, 3980],
+        "img": "assets/previews/s2/shoreline/test-s2-2-3-2-2.webp",
+        "detailDesc": ""
+    },
+    {
         "id": "test-s2-6-0-1",
         "category": "test",
         "coords": [1115, 1198],
@@ -76,10 +183,24 @@ window.MAP_DATA.s2.shoreline = [
         "detailDesc": ""
     },
     {
+        "id": "test-s2-7-0-1",
+        "category": "test",
+        "coords": [1503, 2652],
+        "img": "assets/previews/s2/shoreline/test-s2-7-0-1.webp",
+        "detailDesc": ""
+    },
+    {
         "id": "test-s2-8-0-1-1",
         "category": "test",
         "coords": [1230, 3522],
         "img": "assets/previews/s2/shoreline/test-s2-8-0-1-1.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "test-s2-8-1-1-1",
+        "category": "test",
+        "coords": [1277, 3554],
+        "img": "assets/previews/s2/shoreline/test-s2-8-1-1-1.webp",
         "detailDesc": ""
     },
 ];

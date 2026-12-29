@@ -33,6 +33,13 @@ window.MAP_DATA.s2.reserve = [
         "detailDesc": "흑마 3층"
     },
     {
+        "id": "pmc-s2-5-1-0-1",
+        "category": "pmc",
+        "coords": [2524, 4301],
+        "img": "assets/previews/s2/reserve/pmc-s2-5-1-0-1.webp",
+        "detailDesc": "머리동 지하의 방 안"
+    },
+    {
         "id": "pmc-s2-5-1-2-1",
         "category": "pmc",
         "coords": [312, 4083],
@@ -42,8 +49,15 @@ window.MAP_DATA.s2.reserve = [
     {
         "id": "pmc-s2-5-2-3-1",
         "category": "pmc",
-        "coords": [808, 4289],
+        "coords": [969, 4256],
         "img": "assets/previews/s2/reserve/pmc-s2-5-2-3-1.webp",
+        "detailDesc": "RB-OB 열쇠방 안"
+    },
+    {
+        "id": "pmc-s2-5-2-3-2",
+        "category": "pmc",
+        "coords": [808, 4289],
+        "img": "assets/previews/s2/reserve/pmc-s2-5-2-3-2.webp",
         "detailDesc": "허리동 3층"
     },
     {
@@ -125,6 +139,20 @@ window.MAP_DATA.s2.reserve = [
         "coords": [573, 4135],
         "img": "assets/previews/s2/reserve/project-s2-5-1-3-1.webp",
         "detailDesc": "블랙 비숍 3층 끝 방"
+    },
+    {
+        "id": "project-s2-5-2-2-1",
+        "category": "project",
+        "coords": [768, 4140],
+        "img": "assets/previews/s2/reserve/project-s2-5-2-2-1.webp",
+        "detailDesc": "허리동 2층"
+    },
+    {
+        "id": "project-s2-5-3-2-2",
+        "category": "project",
+        "coords": [301, 4539],
+        "img": "assets/previews/s2/reserve/project-s2-5-3-2-2.webp",
+        "detailDesc": "꼬리동 2층"
     },
     {
         "id": "project-s2-6-0-1-1",

@@ -10,6 +10,13 @@ window.MAP_DATA.s2.lab = [
         "detailDesc": "좀비방 레버 당기고 들어가서 오른쪽방",
     },
     {
+        "id": "user-s2-1-3",
+        "category": "user",
+        "coords": [304, 1343],
+        "img": "assets/previews/s2/lab/user-s2-1-3.webp",
+        "detailDesc": "좀비방 옆 계단",
+    },
+    {
         "id": "user-s2-2-1",
         "category": "user",
         "coords": [1268, 2655],
@@ -23,4 +30,16 @@ window.MAP_DATA.s2.lab = [
         "img": "assets/previews/s2/lab/user-s2-2-11.webp",
         "detailDesc": "블블방 앞에",
     },
+
+
+
+    {
+        "id": "medical-s2-2-10",
+        "category": "medical",
+        "coords": [1186, 2654],
+        "img": "assets/previews/s2/lab/medical-s2-2-10.webp",
+        "detailDesc": "2층에 엘베 여는곳 화장실 맞은편",
+    },
+
+    
 ];

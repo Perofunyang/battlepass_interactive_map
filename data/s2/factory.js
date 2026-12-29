@@ -38,6 +38,13 @@ window.MAP_DATA.s2.factory = [
         "detailDesc": "지하 기둥 옆 상자 위"
     },
     {
+        "id": "blueprints-s2-0-6",
+        "category": "blueprints",
+        "coords": [340, 468],
+        "img": "assets/previews/s2/factory/blueprints-s2-0-6.webp",
+        "detailDesc": "차량 짐칸"
+    },
+    {
         "id": "blueprints-s2-1-1",
         "category": "blueprints",
         "coords": [570, 154],
@@ -89,7 +96,7 @@ window.MAP_DATA.s2.factory = [
         "id": "blueprints-1-7",
         "category": "blueprints",
         "coords": [323, 551],
-        "img": "assets/previews/s1/factory/blueprints/1-7.webp",
+        "img": "assets/previews/s2/factory/blueprints-s2-1-7.webp",
         "detailDesc": ""
     },
     {
@@ -154,6 +161,20 @@ window.MAP_DATA.s2.factory = [
         "coords": [844, 612],
         "img": "assets/previews/s2/factory/blueprints-s2-1-16.webp",
         "detailDesc": ""
+    },
+    {
+        "id": "blueprints-s2-1-17",
+        "category": "blueprints",
+        "coords": [198, 369],
+        "img": "assets/previews/s2/factory/blueprints-s2-1-17.webp",
+        "detailDesc": "5번 게이트 안"
+    },
+    {
+        "id": "blueprints-s2-1-18",
+        "category": "blueprints",
+        "coords": [419, 678],
+        "img": "assets/previews/s2/factory/blueprints-s2-1-18.webp",
+        "detailDesc": "커스텀 트랜짓 마당"
     },
     {
         "id": "blueprints-s2-2-4",

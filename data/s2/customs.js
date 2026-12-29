@@ -68,6 +68,13 @@ window.MAP_DATA.s2.customs = [
         "detailDesc": "보일러 빌딩 위 층, 컴패니 룸 키 사용처 안"
     },
     {
+        "id": "financial-s2-2-6-3-1",
+        "category": "financial",
+        "coords": [1324, 2423],
+        "img": "assets/previews/s2/customs/financial-s2-2-6-3-1.webp",
+        "detailDesc": "구골조 공장 3층"
+    },
+    {
         "id": "financial-3-1-2-1",
         "category": "financial",
         "coords": [838, 3710],
@@ -195,5 +202,19 @@ window.MAP_DATA.s2.customs = [
         "coords": [121, 2722],
         "img": "assets/previews/s2/customs/project-s2-5-2-1-2.webp",
         "detailDesc": "나동 114호"
+    },
+    {
+        "id": "project-s2-5-2-2-1",
+        "category": "project",
+        "coords": [114, 2531],
+        "img": "assets/previews/s2/customs/project-s2-5-2-2-1.webp",
+        "detailDesc": "나동 216호"
+    },
+    {
+        "id": "project-s2-5-2-2-2",
+        "category": "project",
+        "coords": [353, 2639],
+        "img": "assets/previews/s2/customs/project-s2-5-2-2-2.webp",
+        "detailDesc": "나동 207호"
     },
 ];

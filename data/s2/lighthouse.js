@@ -43,20 +43,60 @@ window.MAP_DATA.s2.lighthouse = [
         "detailDesc": ""
     },
     {
+        "id": "pmc-s2-4-0-3",
+        "category": "pmc",
+        "coords": [1250, 1075],
+        "img": "assets/previews/s2/lighthouse/pmc-s2-4-0-3.webp"
+        ,
+        "detailDesc": "샬레에서 언덕 아래로 내려간 도로 위"
+    },
+    {
+        "id": "pmc-s2-4-0-4",
+        "category": "pmc",
+        "coords": [1132, 1078],
+        "img": "assets/previews/s2/lighthouse/pmc-s2-4-0-4.webp"
+        ,
+        "detailDesc": ""
+    },
+    {
+        "id": "pmc-s2-4-0-5",
+        "category": "pmc",
+        "coords": [836, 1062],
+        "img": "assets/previews/s2/lighthouse/pmc-s2-4-0-5.webp"
+        ,
+        "detailDesc": ""
+    },
+    {
+        "id": "pmc-s2-4-0-6",
+        "category": "pmc",
+        "coords": [787, 1188],
+        "img": "assets/previews/s2/lighthouse/pmc-s2-4-0-6.webp"
+        ,
+        "detailDesc": ""
+    },
+    {
         "id": "pmc-s2-6-1",
         "category": "pmc",
-        "coords": [668, 1281],
+        "coords": [629, 1321],
         "img": "assets/previews/s2/lighthouse/pmc-s2-6-1.webp"
         ,
-        "detailDesc": "(터널 안 가봐서 좌표 모름)"
+        "detailDesc": "선반 위, 안전모 바로 옆"
     },
     {
         "id": "pmc-s2-6-2",
         "category": "pmc",
-        "coords": [572, 1385],
+        "coords": [573, 1390],
         "img": "assets/previews/s2/lighthouse/pmc-s2-6-2.webp"
         ,
-        "detailDesc": "(터널 안 가봐서 좌표 모름)"
+        "detailDesc": "터널 출구 근처, 계단 오른쪽 상자 위"
+    },
+    {
+        "id": "pmc-s2-6-3",
+        "category": "pmc",
+        "coords": [583, 1374],
+        "img": "assets/previews/s2/lighthouse/pmc-s2-6-3.webp"
+        ,
+        "detailDesc": "파란 가스통이 뚫고 떨어진 부서진 상자 안"
     },
 
 
@@ -88,17 +128,41 @@ window.MAP_DATA.s2.lighthouse = [
     {
         "id": "technical-s2-4-0-2",
         "category": "technical",
-        "coords": [752, 1204],
+        "coords": [739, 1203],
         "img": "assets/previews/s2/lighthouse/technical-s2-4-0-2.webp"
         ,
-        "detailDesc": ""
+        "detailDesc": "터널에 들어가자마자 파란 드럼통 옆 상자 위"
     },
     {
         "id": "technical-s2-6-1",
         "category": "technical",
-        "coords": [715, 1253],
+        "coords": [658, 1277],
         "img": "assets/previews/s2/lighthouse/technical-s2-6-1.webp"
         ,
-        "detailDesc": "(터널 안 가봐서 좌표 모름)"
+        "detailDesc": "터널 깊숙이 들어가면 오른쪽에 있는 상자 위"
+    },
+    {
+        "id": "technical-s2-6-2",
+        "category": "technical",
+        "coords": [629, 1321],
+        "img": "assets/previews/s2/lighthouse/technical-s2-6-2.webp"
+        ,
+        "detailDesc": "선반 위, 안전모 바로 옆"
+    },
+    {
+        "id": "technical-s2-6-3",
+        "category": "technical",
+        "coords": [720, 1236],
+        "img": "assets/previews/s2/lighthouse/technical-s2-6-3.webp"
+        ,
+        "detailDesc": "파란 UNTAR 드럼통 4개 옆, 부서진 나무 상자 위"
+    },
+    {
+        "id": "technical-s2-6-4",
+        "category": "technical",
+        "coords": [646, 1331],
+        "img": "assets/previews/s2/lighthouse/technical-s2-6-4.webp"
+        ,
+        "detailDesc": "지하 터널 안, 오른쪽으로 꺾기 직전의 서버 랙 안"
     },
 ];

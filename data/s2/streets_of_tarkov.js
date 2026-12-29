@@ -10,6 +10,13 @@ window.MAP_DATA.s2.streets_of_tarkov = [
         "detailDesc": ""
     },
     {
+        "id": "financial-s2-1-3-2-1",
+        "category": "financial",
+        "coords": [4112, 2000],
+        "img": "assets/previews/s2/streets_of_tarkov/financial-s2-1-3-2-1.webp",
+        "detailDesc": ""
+    },
+    {
         "id": "financial-s2-7-0-1",
         "category": "financial",
         "coords": [996, 3364],
@@ -75,6 +82,34 @@ window.MAP_DATA.s2.streets_of_tarkov = [
         "coords": [4140, 1962],
         "img": "assets/previews/s2/streets_of_tarkov/user-s2-1-3-2-1.webp",
         "detailDesc": ""
+    },
+    {
+        "id": "user-s2-2-5-1-1",
+        "category": "user",
+        "coords": [3140, 2937],
+        "img": "assets/previews/s2/streets_of_tarkov/user-s2-2-5-1-1.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "user-s2-2-5-1-2",
+        "category": "user",
+        "coords": [3141, 2916],
+        "img": "assets/previews/s2/streets_of_tarkov/user-s2-2-5-1-2.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "user-s2-2-5-1-3",
+        "category": "user",
+        "coords": [3122, 2959],
+        "img": "assets/previews/s2/streets_of_tarkov/user-s2-2-5-1-3.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "user-s2-7-6-2-1",
+        "category": "user",
+        "coords": [550, 1189],
+        "img": "assets/previews/s2/streets_of_tarkov/user-s2-7-6-2-1.webp",
+        "detailDesc": "콩코르디아 2층 (Concordia Apartment 64 Key 필요)"
     },
     {
         "id": "user-s2-7-9-2-1",

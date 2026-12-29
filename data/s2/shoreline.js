@@ -111,8 +111,15 @@ window.MAP_DATA.s2.shoreline = [
         "id": "technical-s2-8-0-3",
         "category": "technical",
         "coords": [1230, 3522],
-        "img": "assets/previews/s2/shoreline/technical-s2-8-0-2.webp",
+        "img": "assets/previews/s2/shoreline/technical-s2-8-0-3.webp",
         "detailDesc": "아직 사진 없음"
+    },
+    {
+        "id": "technical-s2-8-0-4",
+        "category": "technical",
+        "coords": [1255, 3530],
+        "img": "assets/previews/s2/shoreline/technical-s2-8-0-4.webp",
+        "detailDesc": "레이더 기지 건물 벽 쪽 초록색 드럼통 위"
     },
     {
         "id": "technical-s2-8-1-1-1",
@@ -128,7 +135,9 @@ window.MAP_DATA.s2.shoreline = [
         "id": "test-s2-2-0-1",
         "category": "test",
         "coords": [2547, 2374],
-        "img": "assets/previews/s2/shoreline/test-s2-2-0-1.webp",
+        "img": ["assets/previews/s2/shoreline/test-s2-2-0-1.webp",
+                "assets/previews/s2/shoreline/test-s2-2-0-1-a.webp"
+        ],
         "detailDesc": ""
     },
     {
@@ -187,6 +196,13 @@ window.MAP_DATA.s2.shoreline = [
         "category": "test",
         "coords": [1503, 2652],
         "img": "assets/previews/s2/shoreline/test-s2-7-0-1.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "test-s2-7-0-2",
+        "category": "test",
+        "coords": [1614, 2456],
+        "img": "assets/previews/s2/shoreline/test-s2-7-0-2.webp",
         "detailDesc": ""
     },
     {

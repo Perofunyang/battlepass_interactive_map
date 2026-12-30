@@ -274,10 +274,10 @@ window.MAP_DATA.s1.labyrinth = [
     {
         "id": "medical-13",
         "category": "medical",
-        "coords": [1267, 2056],
+        "coords": [1376, 2211],
         "previewImg": "assets/previews/s1/labyrinth/medical/13.webp",
         "detailTitle": "medical-13",
-        "detailDesc": "고문실 반대편 아치 (추정)",
+        "detailDesc": "",
         "detailImg": [
             "assets/previews/s1/labyrinth/medical/13.webp"
         ]

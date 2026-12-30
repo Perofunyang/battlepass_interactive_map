@@ -30,7 +30,13 @@ window.MAP_DATA.s2.lab = [
         "img": "assets/previews/s2/lab/user-s2-2-11.webp",
         "detailDesc": "블블방 앞에",
     },
-
+    {
+        "id": "user-s2-2-13",
+        "category": "user",
+        "coords": [1739, 2825],
+        "img": "assets/previews/s2/lab/user-s2-2-13.webp",
+        "detailDesc": "옐로우 안",
+    },
 
 
     {

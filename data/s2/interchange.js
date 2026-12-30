@@ -109,6 +109,13 @@ window.MAP_DATA.s2.interchange = [
         "img": "assets/previews/s2/interchange/blueprints-s2-4-1-12.webp",
         "detailDesc": ""
     },
+    {
+        "id": "blueprints-s2-4-1-13",
+        "category": "blueprints",
+        "coords": [2495, 2313],
+        "img": "assets/previews/s2/interchange/blueprints-s2-4-1-13.webp",
+        "detailDesc": "야외 놀이터 미끄럼틀 밑"
+    },
 
 
     
@@ -132,6 +139,15 @@ window.MAP_DATA.s2.interchange = [
         "coords": [3071, 7498],
         "img": "assets/previews/s2/interchange/financial-s2-1-2-2.webp",
         "detailDesc": "TTS 매장 데스크 의자"
+    },
+    {
+        "id": "financial-s2-1-4-2",
+        "category": "financial",
+        "coords": [1702, 7162],
+        "img": ["assets/previews/s2/interchange/financial-s2-1-4-2.webp",
+                "assets/previews/s2/interchange/financial-s2-1-4-2-a.webp"
+        ],
+        "detailDesc": "올리 안내 데스크 B 카운터"
     },
     {
         "id": "financial-s2-4-1-1",
@@ -194,6 +210,13 @@ window.MAP_DATA.s2.interchange = [
         "category": "financial",
         "coords": [1062, 3719],
         "img": "assets/previews/s2/interchange/financial-s2-4-1-9.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "financial-s2-4-1-10",
+        "category": "financial",
+        "coords": [2118, 1576],
+        "img": "assets/previews/s2/interchange/financial-s2-4-1-10.webp",
         "detailDesc": ""
     },
 

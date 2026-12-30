@@ -5,21 +5,21 @@ window.MAP_DATA.s2.shoreline = [
     {
         "id": "technical-s2-2-0-1",
         "category": "technical",
-        "coords": [2585, 2312],
+        "coords": [2566, 2342],
         "img": "assets/previews/s2/shoreline/technical-s2-2-0-1.webp",
         "detailDesc": ""
     },
     {
         "id": "technical-s2-2-0-2",
         "category": "technical",
-        "coords": [2567, 2352],
+        "coords": [2537, 2358],
         "img": "assets/previews/s2/shoreline/technical-s2-2-0-2.webp",
         "detailDesc": ""
     },
     {
         "id": "technical-s2-2-0-3",
         "category": "technical",
-        "coords": [2471, 2347],
+        "coords": [2481, 2377],
         "img": "assets/previews/s2/shoreline/technical-s2-2-0-3.webp",
         "detailDesc": ""
     },
@@ -33,16 +33,16 @@ window.MAP_DATA.s2.shoreline = [
     {
         "id": "technical-s2-2-0-5",
         "category": "technical",
-        "coords": [2557, 2840],
+        "coords": [2538, 2881],
         "img": "assets/previews/s2/shoreline/technical-s2-2-0-5.webp",
-        "detailDesc": "박스 위 (좌표 부정확)"
+        "detailDesc": "박스 위"
     },
     {
         "id": "technical-s2-2-0-6",
         "category": "technical",
-        "coords": [2601, 2863],
+        "coords": [2593, 2925],
         "img": "assets/previews/s2/shoreline/technical-s2-2-0-6.webp",
-        "detailDesc": "(좌표 부정확)"
+        "detailDesc": ""
     },
     {
         "id": "technical-s2-2-0-7",
@@ -134,7 +134,7 @@ window.MAP_DATA.s2.shoreline = [
     {
         "id": "test-s2-2-0-1",
         "category": "test",
-        "coords": [2547, 2374],
+        "coords": [2502, 2349],
         "img": ["assets/previews/s2/shoreline/test-s2-2-0-1.webp",
                 "assets/previews/s2/shoreline/test-s2-2-0-1-a.webp"
         ],
@@ -143,25 +143,24 @@ window.MAP_DATA.s2.shoreline = [
     {
         "id": "test-s2-2-0-2",
         "category": "test",
-        "coords": [2601, 2863],
-        "img": ["assets/previews/s2/shoreline/test-s2-2-0-2.webp",
-                "assets/previews/s2/shoreline/test-s2-2-0-2-a.webp"
+        "coords": [2593, 2925],
+        "img": ["assets/previews/s2/shoreline/test-s2-2-0-2.webp"
         ],
         "detailDesc": ""
     },
     {
         "id": "test-s2-2-0-3",
         "category": "test",
-        "coords": [2588, 2795],
+        "coords": [2538, 2896],
         "img": "assets/previews/s2/shoreline/test-s2-2-0-3.webp",
-        "detailDesc": "좌표 부정확"
+        "detailDesc": ""
     },
     {
         "id": "test-s2-2-0-4",
         "category": "test",
         "coords": [2578, 2886],
         "img": "assets/previews/s2/shoreline/test-s2-2-0-4.webp",
-        "detailDesc": "좌표 부정확"
+        "detailDesc": "왼쪽 텐트 안 박스 사이"
     },
     {
         "id": "test-s2-2-0-5",

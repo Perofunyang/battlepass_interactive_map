@@ -325,6 +325,13 @@ window.MAP_DATA.s2.factory = [
         "detailDesc": ""
     },
     {
+        "id": "project-s2-1-19",
+        "category": "project",
+        "coords": [691, 581],
+        "img": "assets/previews/s2/factory/project-s2-1-19.webp",
+        "detailDesc": "킬라 그래피티 옆쪽"
+    },
+    {
         "id": "project-s2-2-1",
         "category": "project",
         "coords": [574, 771],

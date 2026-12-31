@@ -177,6 +177,13 @@ window.MAP_DATA.s2.factory = [
         "detailDesc": "커스텀 트랜짓 마당"
     },
     {
+        "id": "blueprints-s2-1-19",
+        "category": "blueprints",
+        "coords": [488, 150],
+        "img": "assets/previews/s2/factory/blueprints-s2-1-19.webp",
+        "detailDesc": "책 사이에 파묻혀 있음"
+    },
+    {
         "id": "blueprints-s2-2-4",
         "category": "blueprints",
         "coords": [520, 128],
@@ -217,9 +224,8 @@ window.MAP_DATA.s2.factory = [
         "id": "blueprints-s2-3-5",
         "category": "blueprints",
         "coords": [572, 97],
-        "img": ["assets/previews/s2/factory/blueprints-s2-3-5.webp",
-                "assets/previews/s1/factory/blueprints/3-2.webp"
-        ],
+        "img": "assets/previews/s2/factory/blueprints-s2-3-5.webp"
+        ,
         "detailDesc": ""
     },
     {
@@ -330,6 +336,13 @@ window.MAP_DATA.s2.factory = [
         "coords": [691, 581],
         "img": "assets/previews/s2/factory/project-s2-1-19.webp",
         "detailDesc": "킬라 그래피티 옆쪽"
+    },
+    {
+        "id": "project-s2-1-20",
+        "category": "project",
+        "coords": [570, 147],
+        "img": "assets/previews/s2/factory/project-s2-1-20.webp",
+        "detailDesc": "오피스 1층 창문 넘어가는방"
     },
     {
         "id": "project-s2-2-1",

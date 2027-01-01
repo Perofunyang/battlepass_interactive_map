@@ -7,7 +7,7 @@ window.MAP_DATA.s1.lab = [
         "coords": [475, 1502],
         "previewImg": "assets/previews/s1/lab/medical/1-1.webp",
         "detailTitle": "medical-1-1",
-        "detailDesc": "블루 옆방 정면 젤 안쪽 책상",
+        "detailDesc": "블루 옆방 정면 가장 안쪽 책상",
         "detailImg": "assets/previews/s1/lab/medical/1-1.webp"
     },
     {

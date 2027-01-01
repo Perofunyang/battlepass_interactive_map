@@ -3,6 +3,13 @@ window.MAP_DATA.s2 = window.MAP_DATA.s2 || {};
 window.MAP_DATA.s2.interchange = [
     
     {
+        "id": "blueprints-s2-1-0-1",
+        "category": "blueprints",
+        "coords": [3732, 5598],
+        "img": "assets/previews/s2/interchange/blueprints-s2-1-0-1.webp",
+        "detailDesc": "이데아 계단 앞 카트 안"
+    },
+    {
         "id": "blueprints-s2-1-2-1",
         "category": "blueprints",
         "coords": [2549, 7598],
@@ -14,6 +21,13 @@ window.MAP_DATA.s2.interchange = [
         "category": "blueprints",
         "coords": [2685, 8431],
         "img": "assets/previews/s2/interchange/blueprints-s2-1-3-1.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "blueprints-s2-1-3-2",
+        "category": "blueprints",
+        "coords": [2668, 8411],
+        "img": "assets/previews/s2/interchange/blueprints-s2-1-3-2.webp",
         "detailDesc": ""
     },
     {
@@ -141,6 +155,13 @@ window.MAP_DATA.s2.interchange = [
         "detailDesc": "TTS 매장 데스크 의자"
     },
     {
+        "id": "financial-s2-1-2-7",
+        "category": "financial",
+        "coords": [2429, 7280],
+        "img": "assets/previews/s2/interchange/financial-s2-1-2-7.webp",
+        "detailDesc": "Revis 매장 데스크 의자"
+    },
+    {
         "id": "financial-s2-1-4-2",
         "category": "financial",
         "coords": [1702, 7162],
@@ -218,6 +239,13 @@ window.MAP_DATA.s2.interchange = [
         "coords": [2118, 1576],
         "img": "assets/previews/s2/interchange/financial-s2-4-1-10.webp",
         "detailDesc": ""
+    },
+    {
+        "id": "financial-s2-4-1-11",
+        "category": "financial",
+        "coords": [2576, 4841],
+        "img": "assets/previews/s2/interchange/financial-s2-4-1-11.webp",
+        "detailDesc": "인체 고샨 방향 외부 캠프"
     },
 
 ];

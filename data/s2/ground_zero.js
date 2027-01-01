@@ -107,11 +107,32 @@ window.MAP_DATA.s2.ground_zero = [
         "detailDesc": "첫 번째 검은 의자"
     },
     {
+        "id": "medical-s2-5-1-3-5",
+        "category": "medical",
+        "coords": [2980, 3680],
+        "img": "assets/previews/s2/ground_zero/medical-s2-5-1-3-5.webp",
+        "detailDesc": "카트 위"
+    },
+    {
         "id": "medical-s2-6-1-1-1",
         "category": "medical",
         "coords": [1986, 2102],
         "img": "assets/previews/s2/ground_zero/medical-s2-6-1-2-1.webp",
         "detailDesc": "뒤쪽 복도 노란 소파 위"
+    },
+    {
+        "id": "medical-s2-6-1-1-2",
+        "category": "medical",
+        "coords": [1960, 2177],
+        "img": "assets/previews/s2/ground_zero/medical-s2-6-1-1-2.webp",
+        "detailDesc": "의자 위"
+    },
+    {
+        "id": "medical-s2-8-3",
+        "category": "medical",
+        "coords": [4595, 5840],
+        "img": "assets/previews/s2/ground_zero/medical-s2-8-3.webp",
+        "detailDesc": "underground parking utility room key 필요"
     },
     
 
@@ -209,10 +230,25 @@ window.MAP_DATA.s2.ground_zero = [
         "detailDesc": "박스 위",
     },
     {
+        "id": "user-s2-5-1-3-6",
+        "category": "user",
+        "coords": [2980, 3680],
+        "img": "assets/previews/s2/ground_zero/user-s2-5-1-3-6.webp",
+        "detailDesc": "카트 위",
+    },
+    {
         "id": "user-s2-6-1-1-1",
         "category": "user",
         "coords": [1960, 2177],
         "img": "assets/previews/s2/ground_zero/user-s2-6-1-1-1.webp",
-        "detailDesc": "박스 위",
+        "detailDesc": "의자 위",
+    },
+    {
+        "id": "user-s2-8-1",
+        "category": "user",
+        "coords": [4570, 5868],
+        "img": "assets/previews/s2/ground_zero/user-s2-8-1.webp",
+        "detailDesc": "underground parking utility room key 필요",
     },
 ];
+

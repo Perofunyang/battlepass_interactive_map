@@ -59,6 +59,13 @@ window.MAP_DATA.s2.shoreline = [
         "detailDesc": ""
     },
     {
+        "id": "technical-s2-2-0-9",
+        "category": "technical",
+        "coords": [2166, 2702],
+        "img": "assets/previews/s2/shoreline/technical-s2-2-0-9.webp",
+        "detailDesc": ""
+    },
+    {
         "id": "technical-s2-2-3-2-1",
         "category": "technical",
         "coords": [4260, 3629],
@@ -70,6 +77,13 @@ window.MAP_DATA.s2.shoreline = [
         "category": "technical",
         "coords": [1076, 897],
         "img": "assets/previews/s2/shoreline/technical-s2-5-0-1.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "technical-s2-5-0-2",
+        "category": "technical",
+        "coords": [1077, 918],
+        "img": "assets/previews/s2/shoreline/technical-s2-5-0-2.webp",
         "detailDesc": ""
     },
     {

@@ -75,6 +75,30 @@ window.MAP_DATA.s2.lighthouse = [
         "detailDesc": ""
     },
     {
+        "id": "pmc-s2-4-0-7",
+        "category": "pmc",
+        "coords": [1115, 1083],
+        "img": "assets/previews/s2/lighthouse/pmc-s2-4-0-7.webp"
+        ,
+        "detailDesc": ""
+    },
+    {
+        "id": "pmc-s2-4-0-8",
+        "category": "pmc",
+        "coords": [728, 1210],
+        "img": "assets/previews/s2/lighthouse/pmc-s2-4-0-8.webp"
+        ,
+        "detailDesc": ""
+    },
+    {
+        "id": "pmc-s2-4-0-9",
+        "category": "pmc",
+        "coords": [1432, 1067],
+        "img": "assets/previews/s2/lighthouse/pmc-s2-4-0-9.webp"
+        ,
+        "detailDesc": ""
+    },
+    {
         "id": "pmc-s2-6-1",
         "category": "pmc",
         "coords": [629, 1321],
@@ -98,6 +122,14 @@ window.MAP_DATA.s2.lighthouse = [
         ,
         "detailDesc": "파란 가스통이 뚫고 떨어진 부서진 상자 안"
     },
+    {
+        "id": "pmc-s2-6-4",
+        "category": "pmc",
+        "coords": [655, 1292],
+        "img": "assets/previews/s2/lighthouse/pmc-s2-6-4.webp"
+        ,
+        "detailDesc": "파란 가스통이 뚫고 떨어진 부서진 상자 안"
+    },
 
 
 
@@ -108,6 +140,22 @@ window.MAP_DATA.s2.lighthouse = [
         "img": "assets/previews/s2/lighthouse/technical-s2-1-0-1-1.webp"
         ,
         "detailDesc": ""
+    },
+    {
+        "id": "technical-s2-1-0-2",
+        "category": "technical",
+        "coords": [3099, 999],
+        "img": "assets/previews/s2/lighthouse/technical-s2-1-0-2.webp"
+        ,
+        "detailDesc": "파란 드럼통과 발전기 사이"
+    },
+    {
+        "id": "technical-s2-2-0-1",
+        "category": "technical",
+        "coords": [2356, 1029],
+        "img": "assets/previews/s2/lighthouse/technical-s2-2-0-1.webp"
+        ,
+        "detailDesc": "계단 밑"
     },
     {
         "id": "technical-s2-3-0-1",
@@ -132,6 +180,22 @@ window.MAP_DATA.s2.lighthouse = [
         "img": "assets/previews/s2/lighthouse/technical-s2-4-0-2.webp"
         ,
         "detailDesc": "터널에 들어가자마자 파란 드럼통 옆 상자 위"
+    },
+    {
+        "id": "technical-s2-4-0-3",
+        "category": "technical",
+        "coords": [1432, 1067],
+        "img": "assets/previews/s2/lighthouse/technical-s2-4-0-3.webp"
+        ,
+        "detailDesc": "캠프 입구 근처"
+    },
+    {
+        "id": "technical-s2-4-0-4",
+        "category": "technical",
+        "coords": [1336, 1080],
+        "img": "assets/previews/s2/lighthouse/technical-s2-4-0-4.webp"
+        ,
+        "detailDesc": "박스 더미 위"
     },
     {
         "id": "technical-s2-6-1",

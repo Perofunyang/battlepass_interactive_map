@@ -26,6 +26,13 @@ window.MAP_DATA.s2.reserve = [
         "detailDesc": "K4번 창고"
     },
     {
+        "id": "pmc-s2-4-1-3-1",
+        "category": "pmc",
+        "coords": [433, 483],
+        "img": "assets/previews/s2/reserve/pmc-s2-4-1-3-1.webp",
+        "detailDesc": "백마 3층"
+    },
+    {
         "id": "pmc-s2-4-3-3-1",
         "category": "pmc",
         "coords": [270, 397],
@@ -134,6 +141,13 @@ window.MAP_DATA.s2.reserve = [
         "detailDesc": "킹 3층"
     },
     {
+        "id": "project-5-1-2-1",
+        "category": "project",
+        "coords": [359, 3904],
+        "img": "assets/previews/s2/reserve/project-s2-5-1-2-1.webp",
+        "detailDesc": "블랙 비숍 2층 AK방"
+    },
+    {
         "id": "project-s2-5-1-3-1",
         "category": "project",
         "coords": [573, 4135],
@@ -146,6 +160,20 @@ window.MAP_DATA.s2.reserve = [
         "coords": [768, 4140],
         "img": "assets/previews/s2/reserve/project-s2-5-2-2-1.webp",
         "detailDesc": "허리동 2층"
+    },
+    {
+        "id": "project-s2-5-2-4-1",
+        "category": "project",
+        "coords": [989, 4365],
+        "img": "assets/previews/s2/reserve/project-s2-5-2-4-1.webp",
+        "detailDesc": "허리동 4층"
+    },
+    {
+        "id": "project-s2-5-3-2-1",
+        "category": "project",
+        "coords": [314, 4338],
+        "img": "assets/previews/s2/reserve/project-s2-5-3-2-1.webp",
+        "detailDesc": "꼬리동 2층"
     },
     {
         "id": "project-s2-5-3-2-2",

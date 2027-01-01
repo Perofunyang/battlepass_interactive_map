@@ -3,6 +3,13 @@ window.MAP_DATA.s2 = window.MAP_DATA.s2 || {};
 window.MAP_DATA.s2.lab = [
     
     {
+        "id": "medical-s2-1-1",
+        "category": "medical",
+        "coords": [475, 1502],
+        "img": "assets/previews/s2/lab/medical-s2-1-1.webp",
+        "detailDesc": "블루 옆방 정면 가장 안쪽 책상",
+    },
+    {
         "id": "medical-s2-1-4",
         "category": "medical",
         "coords": [282, 1133],
@@ -10,11 +17,46 @@ window.MAP_DATA.s2.lab = [
         "detailDesc": "좀비방 레버 당기고 들어가서 오른쪽방",
     },
     {
+        "id": "medical-s2-1-6",
+        "category": "medical",
+        "coords": [400, 1738],
+        "img": "assets/previews/s2/lab/medical-s2-1-6.webp",
+        "detailDesc": "블랙방 안",
+    },
+    {
+        "id": "medical-s2-1-7",
+        "category": "medical",
+        "coords": [445, 1449],
+        "img": "assets/previews/s2/lab/medical-s2-1-7.webp",
+        "detailDesc": "블루방 안 스탠드",
+    },
+    {
         "id": "medical-s2-1-10",
         "category": "medical",
         "coords": [658, 1593],
         "img": "assets/previews/s2/lab/medical-s2-1-10.webp",
         "detailDesc": "돔 안쪽 드럼통옆 (아직 사진 없음)",
+    },
+    {
+        "id": "medical-s2-2-4",
+        "category": "medical",
+        "coords": [1187, 2943],
+        "img": "assets/previews/s1/lab/medical/2-4.webp",
+        "detailDesc": "그린방 내부",
+    },
+    {
+        "id": "medical-s2-2-7",
+        "category": "medical",
+        "coords": [1132, 2951],
+        "img": "assets/previews/s1/lab/medical/2-7.webp",
+        "detailDesc": "그린룸 앞 복도 침대",
+    },
+    {
+        "id": "medical-s2-2-8",
+        "category": "medical",
+        "coords": [1182, 2736],
+        "img": "assets/previews/s1/lab/medical/2-8.webp",
+        "detailDesc": "3층 카고 엘베 앞문 들어가서 바로 오른쪽방 구석",
     },
     {
         "id": "medical-s2-2-10",
@@ -55,11 +97,60 @@ window.MAP_DATA.s2.lab = [
         "detailDesc": "",
     },
     {
+        "id": "user-s2-1-6",
+        "category": "user",
+        "coords": [445, 1449],
+        "img": "assets/previews/s2/lab/user-s2-1-6.webp",
+        "detailDesc": "블루방 안 스탠드",
+    },
+    {
+        "id": "user-s2-1-7",
+        "category": "user",
+        "coords": [1165, 1491],
+        "img": "assets/previews/s2/lab/user-s2-1-7.webp",
+        "detailDesc": "복도 드럼통 위",
+    },
+    {
+        "id": "user-s2-1-8",
+        "category": "user",
+        "coords": [1173, 1929],
+        "img": "assets/previews/s2/lab/user-s2-1-8.webp",
+        "detailDesc": "금고 위",
+    },
+    {
         "id": "user-s2-2-1",
         "category": "user",
         "coords": [1268, 2655],
         "img": "assets/previews/s2/lab/user-s2-2-1.webp",
         "detailDesc": "2층에 엘베 여는곳 화장실 맞은편",
+    },
+    {
+        "id": "user-s2-2-2",
+        "category": "user",
+        "coords": [352, 1124],
+        "img": "assets/previews/s2/lab/user-s2-2-2.webp",
+        "detailDesc": "오렌지방 안",
+    },
+    {
+        "id": "user-s2-2-3",
+        "category": "user",
+        "coords": [1565, 2648],
+        "img": "assets/previews/s1/lab/user/2-3.webp",
+        "detailDesc": "북쪽 사무실 금고 옆방",
+    },
+    {
+        "id": "user-s2-2-7",
+        "category": "user",
+        "coords": [1924, 2823],
+        "img": "assets/previews/s1/lab/user/2-7.webp",
+        "detailDesc": "파킹벨방",
+    },
+    {
+        "id": "user-s2-2-10",
+        "category": "user",
+        "coords": [1493, 3081],
+        "img": "assets/previews/s1/lab/user/2-10a.webp",
+        "detailDesc": "Manager's Office 키방 옆에 회의실 테이블",
     },
     {
         "id": "user-s2-2-11",
@@ -74,6 +165,13 @@ window.MAP_DATA.s2.lab = [
         "coords": [1739, 2825],
         "img": "assets/previews/s2/lab/user-s2-2-13.webp",
         "detailDesc": "옐로우 안",
+    },
+    {
+        "id": "user-s2-2-16",
+        "category": "user",
+        "coords": [1266, 3477],
+        "img": "assets/previews/s1/lab/user/2-16.webp",
+        "detailDesc": "서버룸 2층 매점 카운터",
     },
 
 ];

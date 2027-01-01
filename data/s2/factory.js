@@ -45,6 +45,20 @@ window.MAP_DATA.s2.factory = [
         "detailDesc": "차량 짐칸"
     },
     {
+        "id": "blueprints-s2-0-7",
+        "category": "blueprints",
+        "coords": [277, 539],
+        "img": "assets/previews/s2/factory/blueprints-s2-0-7.webp",
+        "detailDesc": "연구소로 이동하는 지점의 문 뒤, 상자 위"
+    },
+    {
+        "id": "blueprints-s2-0-8",
+        "category": "blueprints",
+        "coords": [517, 461],
+        "img": "assets/previews/s2/factory/blueprints-s2-0-8.webp",
+        "detailDesc": "지하"
+    },
+    {
         "id": "blueprints-s2-1-1",
         "category": "blueprints",
         "coords": [570, 154],
@@ -239,9 +253,7 @@ window.MAP_DATA.s2.factory = [
         "id": "blueprints-3-1",
         "category": "blueprints",
         "coords": [580, 64],
-        "img": ["assets/previews/s2/factory/blueprints-s2-3-a1.webp",
-                "assets/previews/s1/factory/blueprints/3-1.webp"
-        ],
+        "img": "assets/previews/s2/factory/blueprints-s2-3-a1.webp",
         "detailDesc": ""
     },
     {
@@ -266,6 +278,13 @@ window.MAP_DATA.s2.factory = [
         "coords": [431, 518],
         "img": "assets/previews/s2/factory/project-s2-0-2.webp",
         "detailDesc": "지하 기둥 뒤 박스 사이"
+    },
+    {
+        "id": "project-s2-0-3",
+        "category": "project",
+        "coords": [517, 461],
+        "img": "assets/previews/s2/factory/project-s2-0-3.webp",
+        "detailDesc": "지하"
     },
     {
         "id": "project-s2-1-1",
@@ -345,6 +364,13 @@ window.MAP_DATA.s2.factory = [
         "detailDesc": "오피스 1층 창문 넘어가는방"
     },
     {
+        "id": "project-s2-1-21",
+        "category": "project",
+        "coords": [344, 54],
+        "img": "assets/previews/s2/factory/project-s2-1-21.webp",
+        "detailDesc": "열린 컨테이너 안 무기 상자 위"
+    },
+    {
         "id": "project-s2-2-1",
         "category": "project",
         "coords": [574, 771],
@@ -395,4 +421,19 @@ window.MAP_DATA.s2.factory = [
         "img": "assets/previews/s2/factory/project-s2-3-3.webp",
         "detailDesc": "3층 브리칭 방 왼쪽 앞에 있는 의자 옆"
     },
+    {
+        "id": "project-s2-3-4",
+        "category": "project",
+        "coords": [580, 64],
+        "img": "assets/previews/s2/factory/project-s2-3-4.webp",
+        "detailDesc": ""
+    },
+    {
+        "id": "project-s2-3-5",
+        "category": "project",
+        "coords": [537, 66],
+        "img": "assets/previews/s2/factory/project-s2-3-5.webp",
+        "detailDesc": ""
+    },
 ];
+

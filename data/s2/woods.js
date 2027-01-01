@@ -24,6 +24,27 @@ window.MAP_DATA.s2.woods = [
         "detailDesc": "스캐브 벙커 타워 밑"
     },
     {
+        "id": "technical-s2-1-7",
+        "category": "technical",
+        "coords": [6084, 2762],
+        "img": "assets/previews/s2/woods/technical-s2-1-7.webp",
+        "detailDesc": "다리 텐트 근처 테이블 위"
+    },
+    {
+        "id": "technical-s2-1-8",
+        "category": "technical",
+        "coords": [5622, 3876],
+        "img": "assets/previews/s2/woods/technical-s2-1-8.webp",
+        "detailDesc": "컬티 집 안"
+    },
+    {
+        "id": "technical-s2-1-9",
+        "category": "technical",
+        "coords": [4128, 3678],
+        "img": "assets/previews/s2/woods/technical-s2-1-9.webp",
+        "detailDesc": "운타르 박스 옆"
+    },
+    {
         "id": "technical-s2-1-5",
         "category": "technical",
         "coords": [4704, 3525],

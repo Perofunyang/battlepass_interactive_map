@@ -92,6 +92,13 @@ window.MAP_DATA.s2.customs = [
         "detailDesc": "가동 212호"
     },
     {
+        "id": "financial-s2-5-1-2-2",
+        "category": "financial",
+        "coords": [190, 3406],
+        "img": "assets/previews/s2/customs/financial-s2-5-1-2-2.webp",
+        "detailDesc": "가동 220호 (열쇠 필요)"
+    },
+    {
         "id": "financial-5-2-1-1",
         "category": "financial",
         "coords": [346, 2864],
